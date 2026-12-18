@@ -618,6 +618,12 @@
                 </div>
             </div>
             <div id="tab-invest" class="tab-content max-w-6xl mx-auto">
+                <div class="flex bg-white border border-slate-200 rounded-xl p-1 sm:w-fit mb-4">
+                    <button type="button" id="invest-view-history" onclick="setInvestView('history')" class="flex-1 sm:flex-none px-5 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition bg-purple-600 text-white shadow-sm">월별 투자 내역</button>
+                    <button type="button" id="invest-view-profit" onclick="setInvestView('profit')" class="flex-1 sm:flex-none px-5 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition text-slate-500 hover:bg-slate-50">수익 현황</button>
+                </div>
+                <div id="invest-profit" class="hidden space-y-4"></div>
+                <div id="invest-history">
                 <div class="bg-gradient-to-r from-purple-900 to-indigo-900 rounded-2xl p-8 text-white shadow-lg mb-6 flex justify-between items-center">
                     <div>
                         <p class="text-purple-200 text-sm font-semibold mb-1">해당 월 총 투자액</p>
@@ -643,6 +649,7 @@
                             <tbody id="invest-tbody" class="divide-y divide-slate-100"></tbody>
                         </table>
                     </div>
+                </div>
                 </div>
             </div>
 
@@ -945,6 +952,7 @@
             listenFixed();
             loadCategoryOptions();
             listenPrivate();
+            listenPortfolio();
             document.getElementById('chat-my-name').innerText = chatIdentity;
             loadChatMessages();
 
@@ -967,6 +975,7 @@
             document.getElementById('identity-gate-modal').classList.add('hidden');
             renderChatMessages();
             listenPrivate();
+            listenPortfolio();
             renderLiving();
             checkInvestReminder();
         }
@@ -2643,6 +2652,310 @@
         }
 
 
+        // ===== 투자 수익 현황 (ETF) =====
+        // 계좌(ISA / 연금저축 / 퇴직연금)마다 "입금한 돈"과 "어떤 ETF를 몇 주 얼마에 샀는지"를 기록하고, ETF별 현재가만 입력하면
+        // 평가금액·수익·남는 현금·잔액을 계산한다. 가계부의 수입/지출 합계에는 영향을 주지 않는다 (연금저축은 고정비로 이미 지출에 잡혀 있어서).
+        // ISA(루리 계좌)는 둘이 같이 보는 finance_meta/portfolio_isa, 연금저축·퇴직연금은 본인 전용 finance_meta/portfolio_{이름}에 저장.
+        const PF_ACCOUNTS = [
+            { key: 'isa', label: 'ISA', shared: true },
+            { key: 'pension', label: '연금저축', shared: false },
+            { key: 'retire', label: '퇴직연금', shared: false }
+        ];
+        let investView = 'history';
+        let pfAccount = 'isa';
+        let pfFormKind = 'trade';
+        const pfData = { shared: { deposits: [], trades: [], prices: [] }, mine: { deposits: [], trades: [], prices: [] } };
+        let pfUnsubShared = null, pfUnsubMine = null;
+
+        const pfNum = v => parseFloat(v) || 0;
+        const pfWon = n => (Math.round(n) < 0 ? '-₩' : '₩') + Math.abs(Math.round(n)).toLocaleString();
+        const pfSigned = n => (Math.round(n) > 0 ? '+' : Math.round(n) < 0 ? '−' : '') + '₩' + Math.abs(Math.round(n)).toLocaleString();
+        const pfPct = (n, base) => base > 0 ? (Math.round(n) > 0 ? '+' : Math.round(n) < 0 ? '−' : '') + Math.abs(n / base * 100).toFixed(1) + '%' : '';
+        // 우리나라 증권 앱처럼 오르면 빨강(▲), 내리면 파랑(▼)
+        const pfColor = n => Math.round(n) > 0 ? 'text-red-500' : Math.round(n) < 0 ? 'text-blue-600' : 'text-slate-400';
+        const pfArrow = n => Math.round(n) > 0 ? '▲' : Math.round(n) < 0 ? '▼' : '–';
+        function pfToday() { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; }
+        const pfStore = acct => (PF_ACCOUNTS.find(a => a.key === acct) || {}).shared ? 'shared' : 'mine';
+        const pfDocRef = acct => db.collection('finance_meta').doc(pfStore(acct) === 'shared' ? 'portfolio_isa' : 'portfolio_' + chatIdentity);
+        const normPf = d => ({ deposits: (d && d.deposits) || [], trades: (d && d.trades) || [], prices: (d && d.prices) || [] });
+
+        function listenPortfolio() {
+            if (pfUnsubShared) pfUnsubShared();
+            if (pfUnsubMine) pfUnsubMine();
+            const who = chatIdentity;
+            pfUnsubShared = db.collection('finance_meta').doc('portfolio_isa').onSnapshot(doc => {
+                pfData.shared = normPf(doc.exists ? doc.data() : null);
+                pfExternalRefresh();
+            });
+            pfUnsubMine = db.collection('finance_meta').doc('portfolio_' + who).onSnapshot(doc => {
+                if (who !== chatIdentity) return;
+                pfData.mine = normPf(doc.exists ? doc.data() : null);
+                pfExternalRefresh();
+            });
+        }
+        // 다른 기기에서 바뀐 내용 반영: 입력 중이면 방해하지 않도록 건너뜀
+        function pfExternalRefresh() {
+            if (investView !== 'profit') return;
+            const ae = document.activeElement;
+            if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'SELECT') && document.getElementById('invest-profit').contains(ae)) return;
+            renderInvestProfit();
+        }
+        function pfRenderKeepFocus() {
+            setTimeout(() => {
+                const area = document.getElementById('invest-profit');
+                const ae = document.activeElement;
+                const keepId = ae && ae.id && area && area.contains(ae) ? ae.id : null;
+                renderInvestProfit();
+                const again = keepId && document.getElementById(keepId);
+                if (again) again.focus();
+            }, 0);
+        }
+
+        // 둘이 동시에 기록해도 서로 덮어쓰지 않도록 트랜잭션으로 읽고-고쳐서-저장
+        function pfMutate(acct, mutator, message) {
+            const ref = pfDocRef(acct);
+            const store = pfStore(acct);
+            const who = chatIdentity;
+            return db.runTransaction(t => t.get(ref).then(doc => {
+                const next = mutator(normPf(doc.exists ? doc.data() : null));
+                t.set(ref, next);
+                return next;
+            })).then(next => {
+                if (who !== chatIdentity) return;
+                pfData[store] = next;
+                pfRenderKeepFocus();
+                if (message) showToast(message);
+            }).catch(err => {
+                console.error(err);
+                showToast('저장에 실패했어요. 잠시 후 다시 시도해주세요');
+            });
+        }
+
+        function pfCompute(acct) {
+            const d = pfData[pfStore(acct)];
+            const deposits = d.deposits.filter(x => x.account === acct);
+            const trades = d.trades.filter(x => x.account === acct);
+            const sum = (L, f) => L.reduce((s, x) => s + f(x), 0);
+            const put = deposits.filter(x => x.kind !== 'dividend');
+            const deposited = sum(put, x => pfNum(x.amount));
+            const dividends = sum(deposits.filter(x => x.kind === 'dividend'), x => pfNum(x.amount));
+            const spent = sum(trades, x => pfNum(x.qty) * pfNum(x.price));
+            const cash = deposited + dividends - spent;
+            const byEtf = {};
+            trades.forEach(t => {
+                const e = byEtf[t.etf] = byEtf[t.etf] || { name: t.etf, qty: 0, cost: 0, lastPrice: 0, lastDate: '' };
+                e.qty += pfNum(t.qty);
+                e.cost += pfNum(t.qty) * pfNum(t.price);
+                if ((t.date || '') >= e.lastDate) { e.lastDate = t.date || ''; e.lastPrice = pfNum(t.price); }
+            });
+            const holdings = Object.values(byEtf).filter(e => e.qty > 0).map(e => {
+                const p = d.prices.find(x => x.account === acct && x.etf === e.name);
+                const hasPrice = !!(p && pfNum(p.price) > 0);
+                const price = hasPrice ? pfNum(p.price) : e.lastPrice;
+                return { ...e, hasPrice, price, asOf: hasPrice ? p.asOf : '', avg: e.qty ? e.cost / e.qty : 0, value: e.qty * price, profit: e.qty * price - e.cost };
+            }).sort((a, b) => b.value - a.value);
+            const evalTotal = sum(holdings, h => h.value);
+            const balance = evalTotal + cash;
+            const profit = balance - deposited;
+            const byPerson = {};
+            put.forEach(x => { byPerson[x.by || '기록자 없음'] = (byPerson[x.by || '기록자 없음'] || 0) + pfNum(x.amount); });
+            return { deposits, trades, deposited, dividends, spent, cash, holdings, evalTotal, balance, profit, byPerson };
+        }
+
+        function setInvestView(v) {
+            investView = v;
+            document.getElementById('invest-history').classList.toggle('hidden', v !== 'history');
+            document.getElementById('invest-profit').classList.toggle('hidden', v !== 'profit');
+            const on = 'flex-1 sm:flex-none px-5 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition bg-purple-600 text-white shadow-sm';
+            const off = 'flex-1 sm:flex-none px-5 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition text-slate-500 hover:bg-slate-50';
+            document.getElementById('invest-view-history').className = v === 'history' ? on : off;
+            document.getElementById('invest-view-profit').className = v === 'profit' ? on : off;
+            if (v === 'profit') renderInvestProfit();
+        }
+        function pfSetAccount(k) { pfAccount = k; renderInvestProfit(); }
+        function pfSetForm(k) { pfFormKind = k; renderInvestProfit(); }
+
+        function renderInvestProfit() {
+            const el = document.getElementById('invest-profit');
+            if (!el) return;
+            const acct = PF_ACCOUNTS.find(a => a.key === pfAccount) || PF_ACCOUNTS[0];
+            const c = pfCompute(acct.key);
+            const lock = acct.shared ? '' : '<i data-lucide="lock" class="w-3.5 h-3.5"></i> ';
+            const accountChips = PF_ACCOUNTS.map(a => {
+                const on = a.key === acct.key;
+                return `<button type="button" onclick="pfSetAccount('${a.key}')" class="flex-1 px-2 py-2 rounded-xl text-sm font-bold whitespace-nowrap border transition flex items-center justify-center gap-1 ${on ? 'bg-purple-600 border-purple-600 text-white shadow-sm' : 'bg-white border-slate-200 text-slate-600'}">${a.shared ? '' : '<i data-lucide="lock" class="w-3 h-3"></i>'}${a.shared ? a.label : '내 ' + a.label}</button>`;
+            }).join('');
+            const who = Object.entries(c.byPerson).map(([n, a]) => `${escapeHtml(n)} ${pfWon(a)}`).join(' · ');
+            const noteText = acct.shared ? 'ISA는 루리 계좌 하나로 합쳐서 둘이 같이 봐요' : `${escapeHtml(chatIdentity)}만 볼 수 있어요`;
+
+            const summary = `
+                <div class="rounded-2xl bg-gradient-to-r from-purple-900 to-indigo-900 text-white p-5 shadow-lg">
+                    <p class="text-xs text-purple-200 flex items-center gap-1">${lock}${acct.shared ? 'ISA' : '내 ' + acct.label} 총 잔액</p>
+                    <p class="text-[11px] text-purple-300/70">${noteText}</p>
+                    <p class="text-3xl font-extrabold mt-1">${pfWon(c.balance)}</p>
+                    <p class="text-sm font-bold mt-0.5 ${c.profit > 0 ? 'text-rose-300' : c.profit < 0 ? 'text-sky-300' : 'text-purple-200'}">${pfArrow(c.profit)} ${pfSigned(c.profit)} ${pfPct(c.profit, c.deposited) ? '(' + pfPct(c.profit, c.deposited) + ')' : ''} <span class="text-xs font-medium text-purple-200">넣은 돈 대비</span></p>
+                    <div class="grid grid-cols-2 gap-2 mt-4 text-xs">
+                        <div class="bg-white/10 rounded-xl px-3 py-2"><p class="text-purple-200">넣은 돈</p><p class="font-bold text-sm">${pfWon(c.deposited)}</p></div>
+                        <div class="bg-white/10 rounded-xl px-3 py-2"><p class="text-purple-200">ETF 평가금액</p><p class="font-bold text-sm">${pfWon(c.evalTotal)}</p></div>
+                        <div class="bg-white/10 rounded-xl px-3 py-2"><p class="text-purple-200">남는 현금</p><p class="font-bold text-sm ${c.cash < 0 ? 'text-rose-300' : ''}">${pfWon(c.cash)}</p></div>
+                        <div class="bg-white/10 rounded-xl px-3 py-2"><p class="text-purple-200">분배금·이자</p><p class="font-bold text-sm">${pfWon(c.dividends)}</p></div>
+                    </div>
+                    ${who ? `<p class="text-[11px] text-purple-200 mt-3">넣은 사람: ${who}</p>` : ''}
+                    ${c.cash < 0 ? '<p class="text-[11px] text-rose-300 mt-1">샀다고 기록한 금액이 입금 기록보다 많아요. 입금 기록이 빠졌는지 확인해주세요.</p>' : ''}
+                </div>`;
+
+            const etfNames = [...new Set(pfData[pfStore(acct.key)].trades.filter(t => t.account === acct.key).map(t => t.etf))];
+            const kinds = [['trade', 'ETF 샀어요'], ['in', '돈 넣었어요'], ['dividend', '분배금·이자']];
+            const kindChips = kinds.map(([k, l]) => `<button type="button" onclick="pfSetForm('${k}')" class="px-3 py-1.5 rounded-full text-xs font-bold border transition ${k === pfFormKind ? 'bg-slate-700 border-slate-700 text-white' : 'bg-white border-slate-200 text-slate-600'}">${l}</button>`).join('');
+            const byField = (pfFormKind === 'in' && acct.shared)
+                ? `<select id="pf-by" class="px-3 py-2 border border-slate-200 rounded-xl text-sm bg-slate-50 outline-none">${['하은', '루리'].map(n => `<option value="${n}" ${n === chatIdentity ? 'selected' : ''}>${n}이(가) 넣음</option>`).join('')}</select>` : '';
+            const formBody = pfFormKind === 'trade' ? `
+                <input type="text" id="pf-etf" list="pf-etf-list" placeholder="ETF 이름 (예: KODEX 미국S&P500)" autocomplete="off" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:border-purple-400" required>
+                <datalist id="pf-etf-list">${etfNames.map(n => `<option value="${escAttr(n)}"></option>`).join('')}</datalist>
+                <div class="flex items-center gap-2">
+                    <input type="text" id="pf-qty" inputmode="decimal" placeholder="몇 주" autocomplete="off" oninput="pfUpdateTradeTotal()" class="flex-1 min-w-0 px-3 py-2.5 border border-slate-200 rounded-xl text-sm text-right outline-none focus:border-purple-400" required>
+                    <span class="text-slate-400 text-sm">×</span>
+                    <input type="text" id="pf-price" inputmode="numeric" placeholder="산 가격(1주)" autocomplete="off" oninput="formatAmountInput(this); pfUpdateTradeTotal()" class="flex-1 min-w-0 px-3 py-2.5 border border-slate-200 rounded-xl text-sm text-right outline-none focus:border-purple-400" required>
+                </div>
+                <p id="pf-trade-total" class="text-xs text-slate-400 min-h-[1rem]"></p>`
+                : `<input type="text" id="pf-amount" inputmode="numeric" placeholder="금액" autocomplete="off" oninput="formatAmountInput(this)" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm text-right font-bold outline-none focus:border-purple-400" required>`;
+            const form = `
+                <details ${detailsAttrs('pf-form')} class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                    <summary class="cursor-pointer text-base font-bold text-slate-800 flex items-center gap-2"><i data-lucide="plus-circle" class="w-4 h-4 text-purple-500"></i> 기록 추가 <span class="text-[11px] text-slate-400 font-normal">돈 넣기 · ETF 매수 · 분배금</span></summary>
+                    <form onsubmit="pfAddRecord(event)" class="space-y-3 mt-3">
+                        <div class="flex flex-wrap gap-1.5">${kindChips}</div>
+                        <div class="flex items-center gap-2">
+                            <input type="date" id="pf-date" value="${pfToday()}" class="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-xl text-sm bg-slate-50 outline-none">
+                            ${byField}
+                        </div>
+                        ${formBody}
+                        <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2.5 rounded-xl text-sm transition">기록하기</button>
+                    </form>
+                </details>`;
+
+            const holdingsHtml = c.holdings.length ? c.holdings.map((h, i) => `
+                <div class="py-3 border-b border-slate-50 last:border-0">
+                    <div class="flex items-baseline justify-between gap-2"><p class="text-sm font-bold text-slate-800 truncate">${escapeHtml(h.name)}</p><p class="text-sm font-bold text-slate-800 shrink-0">${pfWon(h.value)}</p></div>
+                    <div class="flex items-baseline justify-between gap-2 text-xs mt-0.5"><span class="text-slate-400">${h.qty.toLocaleString()}주 · 평균 ${pfWon(h.avg)}</span><span class="font-bold whitespace-nowrap ${pfColor(h.profit)}">${pfArrow(h.profit)} ${pfSigned(h.profit)} ${pfPct(h.profit, h.cost) ? '(' + pfPct(h.profit, h.cost) + ')' : ''}</span></div>
+                    <div class="flex items-center gap-2 mt-1.5 text-xs">
+                        <span class="text-slate-500 shrink-0">현재가</span>
+                        <input type="text" id="pf-cur-${i}" inputmode="numeric" value="${h.hasPrice ? Math.round(h.price).toLocaleString() : ''}" placeholder="${Math.round(h.price).toLocaleString()}" data-acct="${acct.key}" data-etf="${escAttr(h.name)}"
+                            oninput="formatAmountInput(this)" onblur="pfSetPrice(this.dataset.acct, this.dataset.etf, this.value)" onkeydown="if(event.key==='Enter') this.blur()"
+                            class="w-28 text-right border border-slate-200 focus:border-purple-400 rounded-lg px-2 py-1 font-bold outline-none ${h.hasPrice ? '' : 'bg-amber-50'}">
+                        <span class="text-slate-500">원</span>
+                        <span class="text-[10px] text-slate-400 truncate">${h.hasPrice ? escapeHtml(h.asOf || '') + ' 기준' : '아직 입력 안 함 · 마지막으로 산 가격으로 계산 중'}</span>
+                    </div>
+                </div>`).join('') : `<p class="text-sm text-slate-400 text-center py-6">아직 산 ETF가 없어요. 위의 "기록 추가"에서 입력해보세요</p>`;
+
+            const byMonth = {};
+            c.trades.forEach(t => { const m = (t.date || '').slice(0, 7); (byMonth[m] = byMonth[m] || []).push(t); });
+            const monthsHtml = Object.keys(byMonth).sort().reverse().map(m => {
+                const list = byMonth[m].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+                let cost = 0, val = 0;
+                const rows = list.map(t => {
+                    const h = c.holdings.find(x => x.name === t.etf);
+                    const cur = h ? h.price : pfNum(t.price);
+                    const tc = pfNum(t.qty) * pfNum(t.price), tv = pfNum(t.qty) * cur;
+                    cost += tc; val += tv;
+                    return `
+                        <div class="py-2 border-b border-slate-50 last:border-0">
+                            <div class="flex items-center justify-between gap-2"><p class="text-sm font-semibold text-slate-700 truncate">${escapeHtml(t.etf)}</p><button onclick="pfDelete('${acct.key}', 'trades', '${t.id}')" class="p-1 text-slate-300 hover:text-rose-500 rounded-lg shrink-0"><i data-lucide="x" class="w-3.5 h-3.5"></i></button></div>
+                            <p class="text-xs text-slate-400 mt-0.5">${(t.date || '').slice(5).replace('-', '/')} · ${pfNum(t.qty).toLocaleString()}주 × ${pfWon(pfNum(t.price))} = ${pfWon(tc)}</p>
+                            <p class="text-xs text-slate-500 mt-0.5">지금 <b class="text-slate-700">${pfWon(tv)}</b> <b class="whitespace-nowrap ${pfColor(tv - tc)}">${pfArrow(tv - tc)} ${pfSigned(tv - tc)} ${pfPct(tv - tc, tc) ? '(' + pfPct(tv - tc, tc) + ')' : ''}</b></p>
+                        </div>`;
+                }).join('');
+                const [yy, mm] = m.split('-');
+                const label = (yy === String(new Date().getFullYear()) ? '' : yy + '년 ') + Number(mm) + '월';
+                return `
+                    <div class="mb-3">
+                        <div class="bg-slate-50 rounded-xl px-3 py-2">
+                            <p class="text-sm font-bold text-slate-700">${label} 매수 ${pfWon(cost)}</p>
+                            <p class="text-xs font-bold ${pfColor(val - cost)}">지금 ${pfWon(val)} · <span class="whitespace-nowrap">${pfArrow(val - cost)} ${pfSigned(val - cost)} ${pfPct(val - cost, cost) ? '(' + pfPct(val - cost, cost) + ')' : ''}</span></p>
+                        </div>
+                        ${rows}
+                    </div>`;
+            }).join('');
+
+            const kindLabel = { in: '넣음', dividend: '분배금·이자' };
+            const depositsHtml = c.deposits.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(x => `
+                <div class="flex items-center justify-between gap-2 py-1.5 border-b border-slate-50 last:border-0 text-sm">
+                    <span class="text-slate-500 truncate">${(x.date || '').slice(5).replace('-', '/')} · ${kindLabel[x.kind === 'dividend' ? 'dividend' : 'in']}${x.by ? ' · ' + escapeHtml(x.by) : ''}</span>
+                    <span class="flex items-center gap-1 shrink-0"><b class="text-slate-700">${pfWon(pfNum(x.amount))}</b><button onclick="pfDelete('${acct.key}', 'deposits', '${x.id}')" class="p-1 text-slate-300 hover:text-rose-500 rounded-lg"><i data-lucide="x" class="w-3.5 h-3.5"></i></button></span>
+                </div>`).join('');
+
+            el.innerHTML = `
+                <div class="flex gap-2">${accountChips}</div>
+                ${summary}
+                ${form}
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                    <h3 class="text-base font-bold text-slate-800 mb-1 flex items-center gap-2"><i data-lucide="line-chart" class="w-4 h-4 text-purple-500"></i> 지금 들고 있는 ETF</h3>
+                    <p class="text-[11px] text-slate-400 mb-1">현재가를 직접 입력하면 평가금액과 수익이 바로 계산돼요 (증권사 앱의 현재가를 옮겨 적으면 돼요)</p>
+                    ${holdingsHtml}
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                    <h3 class="text-base font-bold text-slate-800 mb-1 flex items-center gap-2"><i data-lucide="calendar-days" class="w-4 h-4 text-purple-500"></i> 달별로 산 ETF, 지금은?</h3>
+                    <p class="text-[11px] text-slate-400 mb-3">산 가격 → 지금 가격으로 달마다 얼마나 올랐는지 / 내렸는지 보여줘요</p>
+                    ${monthsHtml || '<p class="text-sm text-slate-400 text-center py-6">아직 기록이 없어요</p>'}
+                </div>
+                <details ${detailsAttrs('pf-deposits')} class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                    <summary class="cursor-pointer text-base font-bold text-slate-800 flex items-center justify-between gap-2"><span class="flex items-center gap-2"><i data-lucide="wallet" class="w-4 h-4 text-purple-500"></i> 넣은 돈 · 분배금 내역</span><span class="text-xs font-semibold text-slate-400">${c.deposits.length}건</span></summary>
+                    <div class="mt-2">${depositsHtml || '<p class="text-sm text-slate-400 text-center py-4">아직 기록이 없어요</p>'}</div>
+                </details>
+                <p class="text-[11px] text-slate-400 px-1">이 화면은 가계부의 수입·지출 합계에 영향을 주지 않아요. 팔았을 때(매도)는 아직 기록하지 않아요.</p>`;
+            lucide.createIcons();
+            pfUpdateTradeTotal();
+        }
+
+        function pfUpdateTradeTotal() {
+            const out = document.getElementById('pf-trade-total');
+            if (!out) return;
+            const qty = pfNum(document.getElementById('pf-qty').value);
+            const price = pfNum(document.getElementById('pf-price').value.replace(/,/g, ''));
+            if (!qty || !price) { out.innerText = ''; return; }
+            const total = qty * price;
+            const left = pfCompute(pfAccount).cash - total;
+            out.innerText = `= ${pfWon(total)} · 이만큼 사면 남는 현금 ${pfWon(left)}${left < 0 ? ' (입금 기록이 모자라요)' : ''}`;
+        }
+
+        function pfAddRecord(e) {
+            e.preventDefault();
+            const acct = pfAccount;
+            const date = document.getElementById('pf-date').value || pfToday();
+            const id = 'p' + Date.now() + Math.random().toString(36).slice(2, 5);
+            if (pfFormKind === 'trade') {
+                const etf = document.getElementById('pf-etf').value.trim();
+                const qty = pfNum(document.getElementById('pf-qty').value);
+                const price = pfNum(document.getElementById('pf-price').value.replace(/,/g, ''));
+                if (!etf || qty <= 0 || price <= 0) { showToast('ETF 이름, 몇 주, 산 가격을 모두 입력해주세요'); return; }
+                pfMutate(acct, d => { d.trades.push({ id, account: acct, date, etf, qty, price, by: chatIdentity }); return d; }, `${etf} ${qty}주를 기록했어요`);
+            } else {
+                const amount = pfNum(document.getElementById('pf-amount').value.replace(/,/g, ''));
+                if (amount <= 0) { showToast('금액을 입력해주세요'); return; }
+                const kind = pfFormKind === 'dividend' ? 'dividend' : 'in';
+                const byEl = document.getElementById('pf-by');
+                const by = kind === 'in' ? (byEl ? byEl.value : chatIdentity) : chatIdentity;
+                pfMutate(acct, d => { d.deposits.push({ id, account: acct, date, kind, amount, by }); return d; }, `${pfWon(amount)} 기록했어요`);
+            }
+        }
+
+        function pfSetPrice(acct, etf, value) {
+            const price = pfNum(String(value).replace(/,/g, ''));
+            const cur = pfData[pfStore(acct)].prices.find(x => x.account === acct && x.etf === etf);
+            if ((cur ? pfNum(cur.price) : 0) === price) return;
+            pfMutate(acct, d => {
+                d.prices = d.prices.filter(x => !(x.account === acct && x.etf === etf));
+                if (price > 0) d.prices.push({ account: acct, etf, price, asOf: pfToday() });
+                return d;
+            }, price > 0 ? '현재가를 저장했어요' : '현재가를 지웠어요');
+        }
+
+        function pfDelete(acct, list, id) {
+            const item = pfData[pfStore(acct)][list].find(x => x.id === id);
+            if (!item) return;
+            const text = list === 'trades' ? `${item.etf} ${pfNum(item.qty).toLocaleString()}주 매수 기록` : `${pfWon(pfNum(item.amount))} ${item.kind === 'dividend' ? '분배금·이자' : '입금'} 기록`;
+            showConfirm(`${text}을(를) 삭제할까요?`, () => pfMutate(acct, d => { d[list] = d[list].filter(x => x.id !== id); return d; }, '삭제되었습니다'));
+        }
+
         // ===== 투자 알림 =====
         // 월급날(루리 24일, 하은 25일)이 지난 달인데 그 달 내 투자 내역이 없으면, 접속할 때 알림을 띄워 입력하게 한다.
         // 남은 금액을 자동으로 투자금으로 넣지는 않음 (비상금으로 일부 남겨둘 수 있어서 금액은 직접 입력).
@@ -2695,6 +3008,7 @@
             closeInvestReminder();
             if (!t) return;
             switchTab('invest');
+            setInvestView('history');
             if (t.id !== getDocId() || monthLoadedId !== t.id) {
                 // 그 달 데이터를 다 불러온 뒤에 입력 창을 연다 (불러오기 전에 저장하면 다른 달 내용이 섞일 수 있음)
                 pendingInvestOpen = t;
