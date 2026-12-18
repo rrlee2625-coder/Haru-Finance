@@ -256,11 +256,11 @@
                         <table class="w-full text-left table-fixed">
                             <thead class="text-sm text-slate-500 bg-slate-50 border-b border-slate-200">
                                 <tr>
-                                    <th class="w-28 px-6 py-4 font-semibold">담당</th>
-                                    <th class="w-44 px-6 py-4 font-semibold">카테고리</th>
-                                    <th class="px-6 py-4 font-semibold">항목명</th>
-                                    <th class="w-48 px-6 py-4 font-semibold text-right">금액</th>
-                                    <th class="w-20 px-6 py-4 font-semibold text-center">삭제</th>
+                                    <th class="w-14 sm:w-28 px-1 sm:px-6 py-4 font-semibold">담당</th>
+                                    <th class="w-0 sm:w-44 px-0 sm:px-6 py-4 font-semibold overflow-hidden">카테고리</th>
+                                    <th class="px-2 sm:px-6 py-4 font-semibold">항목명</th>
+                                    <th class="w-24 sm:w-48 px-2 sm:px-6 py-4 font-semibold text-right">금액</th>
+                                    <th class="w-12 sm:w-20 px-1 sm:px-6 py-4 font-semibold text-center">삭제</th>
                                 </tr>
                             </thead>
                             <tbody id="income-tbody" class="divide-y divide-slate-100"></tbody>
@@ -290,29 +290,41 @@
                         </div>
                         <div class="overflow-x-auto max-h-[65vh] overflow-y-auto relative">
                             <table class="w-full text-left table-fixed">
+                                <colgroup>
+                                    <col class="w-0 sm:w-24">
+                                    <col>
+                                    <col class="w-20 sm:w-36">
+                                    <col class="w-10 sm:w-14">
+                                </colgroup>
                                 <thead class="sticky top-0 shadow-sm z-10">
                                     <tr class="bg-indigo-50 border-b border-indigo-100">
                                         <th colspan="4" class="px-4 py-2 text-xs font-bold text-indigo-700"><span class="inline-flex items-center gap-1"><i data-lucide="repeat" class="w-3 h-3"></i> 고정비</span></th>
                                     </tr>
                                     <tr class="text-sm text-slate-500 bg-slate-50 border-b border-slate-200">
-                                        <th class="w-24 px-4 py-3 font-semibold">카테고리</th>
-                                        <th class="px-4 py-3 font-semibold">항목명</th>
-                                        <th class="w-36 px-4 py-3 font-semibold text-right">금액</th>
-                                        <th class="w-14 px-4 py-3 font-semibold text-center">삭제</th>
+                                        <th class="px-0 sm:px-4 py-3 font-semibold overflow-hidden">카테고리</th>
+                                        <th class="px-2 sm:px-4 py-3 font-semibold">항목명</th>
+                                        <th class="w-20 sm:w-36 px-2 sm:px-4 py-3 font-semibold text-right">금액</th>
+                                        <th class="w-10 sm:w-14 px-1 sm:px-4 py-3 font-semibold text-center">삭제</th>
                                     </tr>
                                 </thead>
                                 <tbody id="expense-tbody-하은-fixed" class="divide-y divide-slate-100"></tbody>
                             </table>
                             <table class="w-full text-left table-fixed">
+                                <colgroup>
+                                    <col class="w-0 sm:w-24">
+                                    <col>
+                                    <col class="w-20 sm:w-36">
+                                    <col class="w-10 sm:w-14">
+                                </colgroup>
                                 <thead class="sticky top-0 shadow-sm z-10">
                                     <tr class="bg-amber-50 border-b border-amber-100">
                                         <th colspan="4" class="px-4 py-2 text-xs font-bold text-amber-700"><span class="inline-flex items-center gap-1"><i data-lucide="plus-circle" class="w-3 h-3"></i> 추가지출</span></th>
                                     </tr>
                                     <tr class="text-sm text-slate-500 bg-slate-50 border-b border-slate-200">
-                                        <th class="w-24 px-4 py-3 font-semibold">카테고리</th>
-                                        <th class="px-4 py-3 font-semibold">항목명</th>
-                                        <th class="w-36 px-4 py-3 font-semibold text-right">금액</th>
-                                        <th class="w-14 px-4 py-3 font-semibold text-center">삭제</th>
+                                        <th class="px-0 sm:px-4 py-3 font-semibold overflow-hidden">카테고리</th>
+                                        <th class="px-2 sm:px-4 py-3 font-semibold">항목명</th>
+                                        <th class="w-20 sm:w-36 px-2 sm:px-4 py-3 font-semibold text-right">금액</th>
+                                        <th class="w-10 sm:w-14 px-1 sm:px-4 py-3 font-semibold text-center">삭제</th>
                                     </tr>
                                 </thead>
                                 <tbody id="expense-tbody-하은-extra" class="divide-y divide-slate-100"></tbody>
@@ -334,29 +346,41 @@
                         </div>
                         <div class="overflow-x-auto max-h-[65vh] overflow-y-auto relative">
                             <table class="w-full text-left table-fixed">
+                                <colgroup>
+                                    <col class="w-0 sm:w-24">
+                                    <col>
+                                    <col class="w-20 sm:w-36">
+                                    <col class="w-10 sm:w-14">
+                                </colgroup>
                                 <thead class="sticky top-0 shadow-sm z-10">
                                     <tr class="bg-indigo-50 border-b border-indigo-100">
                                         <th colspan="4" class="px-4 py-2 text-xs font-bold text-indigo-700"><span class="inline-flex items-center gap-1"><i data-lucide="repeat" class="w-3 h-3"></i> 고정비</span></th>
                                     </tr>
                                     <tr class="text-sm text-slate-500 bg-slate-50 border-b border-slate-200">
-                                        <th class="w-24 px-4 py-3 font-semibold">카테고리</th>
-                                        <th class="px-4 py-3 font-semibold">항목명</th>
-                                        <th class="w-36 px-4 py-3 font-semibold text-right">금액</th>
-                                        <th class="w-14 px-4 py-3 font-semibold text-center">삭제</th>
+                                        <th class="px-0 sm:px-4 py-3 font-semibold overflow-hidden">카테고리</th>
+                                        <th class="px-2 sm:px-4 py-3 font-semibold">항목명</th>
+                                        <th class="w-20 sm:w-36 px-2 sm:px-4 py-3 font-semibold text-right">금액</th>
+                                        <th class="w-10 sm:w-14 px-1 sm:px-4 py-3 font-semibold text-center">삭제</th>
                                     </tr>
                                 </thead>
                                 <tbody id="expense-tbody-루리-fixed" class="divide-y divide-slate-100"></tbody>
                             </table>
                             <table class="w-full text-left table-fixed">
+                                <colgroup>
+                                    <col class="w-0 sm:w-24">
+                                    <col>
+                                    <col class="w-20 sm:w-36">
+                                    <col class="w-10 sm:w-14">
+                                </colgroup>
                                 <thead class="sticky top-0 shadow-sm z-10">
                                     <tr class="bg-amber-50 border-b border-amber-100">
                                         <th colspan="4" class="px-4 py-2 text-xs font-bold text-amber-700"><span class="inline-flex items-center gap-1"><i data-lucide="plus-circle" class="w-3 h-3"></i> 추가지출</span></th>
                                     </tr>
                                     <tr class="text-sm text-slate-500 bg-slate-50 border-b border-slate-200">
-                                        <th class="w-24 px-4 py-3 font-semibold">카테고리</th>
-                                        <th class="px-4 py-3 font-semibold">항목명</th>
-                                        <th class="w-36 px-4 py-3 font-semibold text-right">금액</th>
-                                        <th class="w-14 px-4 py-3 font-semibold text-center">삭제</th>
+                                        <th class="px-0 sm:px-4 py-3 font-semibold overflow-hidden">카테고리</th>
+                                        <th class="px-2 sm:px-4 py-3 font-semibold">항목명</th>
+                                        <th class="w-20 sm:w-36 px-2 sm:px-4 py-3 font-semibold text-right">금액</th>
+                                        <th class="w-10 sm:w-14 px-1 sm:px-4 py-3 font-semibold text-center">삭제</th>
                                     </tr>
                                 </thead>
                                 <tbody id="expense-tbody-루리-extra" class="divide-y divide-slate-100"></tbody>
@@ -380,29 +404,41 @@
                     </div>
                     <div class="overflow-x-auto max-h-[45vh] overflow-y-auto relative">
                         <table class="w-full text-left table-fixed">
+                            <colgroup>
+                                <col class="w-0 sm:w-24">
+                                <col>
+                                <col class="w-20 sm:w-36">
+                                <col class="w-10 sm:w-14">
+                            </colgroup>
                             <thead class="sticky top-0 shadow-sm z-10">
                                 <tr class="bg-indigo-50 border-b border-indigo-100">
                                     <th colspan="4" class="px-4 py-2 text-xs font-bold text-indigo-700"><span class="inline-flex items-center gap-1"><i data-lucide="repeat" class="w-3 h-3"></i> 고정비</span></th>
                                 </tr>
                                 <tr class="text-sm text-slate-500 bg-slate-50 border-b border-slate-200">
-                                    <th class="w-24 px-4 py-3 font-semibold">카테고리</th>
-                                    <th class="px-4 py-3 font-semibold">항목명</th>
-                                    <th class="w-36 px-4 py-3 font-semibold text-right">금액</th>
-                                    <th class="w-14 px-4 py-3 font-semibold text-center">삭제</th>
+                                    <th class="px-0 sm:px-4 py-3 font-semibold overflow-hidden">카테고리</th>
+                                    <th class="px-2 sm:px-4 py-3 font-semibold">항목명</th>
+                                    <th class="w-20 sm:w-36 px-2 sm:px-4 py-3 font-semibold text-right">금액</th>
+                                    <th class="w-10 sm:w-14 px-1 sm:px-4 py-3 font-semibold text-center">삭제</th>
                                 </tr>
                             </thead>
                             <tbody id="expense-tbody-공통-fixed" class="divide-y divide-slate-100"></tbody>
                         </table>
                         <table class="w-full text-left table-fixed">
+                            <colgroup>
+                                <col class="w-0 sm:w-24">
+                                <col>
+                                <col class="w-20 sm:w-36">
+                                <col class="w-10 sm:w-14">
+                            </colgroup>
                             <thead class="sticky top-0 shadow-sm z-10">
                                 <tr class="bg-amber-50 border-b border-amber-100">
                                     <th colspan="4" class="px-4 py-2 text-xs font-bold text-amber-700"><span class="inline-flex items-center gap-1"><i data-lucide="plus-circle" class="w-3 h-3"></i> 추가지출</span></th>
                                 </tr>
                                 <tr class="text-sm text-slate-500 bg-slate-50 border-b border-slate-200">
-                                    <th class="w-24 px-4 py-3 font-semibold">카테고리</th>
-                                    <th class="px-4 py-3 font-semibold">항목명</th>
-                                    <th class="w-36 px-4 py-3 font-semibold text-right">금액</th>
-                                    <th class="w-14 px-4 py-3 font-semibold text-center">삭제</th>
+                                    <th class="px-0 sm:px-4 py-3 font-semibold overflow-hidden">카테고리</th>
+                                    <th class="px-2 sm:px-4 py-3 font-semibold">항목명</th>
+                                    <th class="w-20 sm:w-36 px-2 sm:px-4 py-3 font-semibold text-right">금액</th>
+                                    <th class="w-10 sm:w-14 px-1 sm:px-4 py-3 font-semibold text-center">삭제</th>
                                 </tr>
                             </thead>
                             <tbody id="expense-tbody-공통-extra" class="divide-y divide-slate-100"></tbody>
@@ -452,10 +488,10 @@
                         <table class="w-full text-left table-fixed">
                             <thead class="text-sm text-slate-500 bg-slate-50 border-b border-slate-200 sticky top-0 shadow-sm z-10">
                                 <tr>
-                                    <th class="w-24 px-4 py-4 font-semibold">카테고리</th>
-                                    <th class="px-4 py-4 font-semibold">항목명</th>
-                                    <th class="w-36 px-4 py-4 font-semibold text-right">월 금액</th>
-                                    <th class="w-14 px-4 py-4 font-semibold text-center">삭제</th>
+                                    <th class="w-0 sm:w-24 px-0 sm:px-4 py-4 font-semibold overflow-hidden">카테고리</th>
+                                    <th class="px-2 sm:px-4 py-4 font-semibold">항목명</th>
+                                    <th class="w-20 sm:w-36 px-2 sm:px-4 py-4 font-semibold text-right">월 금액</th>
+                                    <th class="w-10 sm:w-14 px-1 sm:px-4 py-4 font-semibold text-center">삭제</th>
                                 </tr>
                             </thead>
                             <tbody id="fixed-tbody-하은" class="divide-y divide-slate-100"></tbody>
@@ -479,10 +515,10 @@
                         <table class="w-full text-left table-fixed">
                             <thead class="text-sm text-slate-500 bg-slate-50 border-b border-slate-200 sticky top-0 shadow-sm z-10">
                                 <tr>
-                                    <th class="w-24 px-4 py-4 font-semibold">카테고리</th>
-                                    <th class="px-4 py-4 font-semibold">항목명</th>
-                                    <th class="w-36 px-4 py-4 font-semibold text-right">월 금액</th>
-                                    <th class="w-14 px-4 py-4 font-semibold text-center">삭제</th>
+                                    <th class="w-0 sm:w-24 px-0 sm:px-4 py-4 font-semibold overflow-hidden">카테고리</th>
+                                    <th class="px-2 sm:px-4 py-4 font-semibold">항목명</th>
+                                    <th class="w-20 sm:w-36 px-2 sm:px-4 py-4 font-semibold text-right">월 금액</th>
+                                    <th class="w-10 sm:w-14 px-1 sm:px-4 py-4 font-semibold text-center">삭제</th>
                                 </tr>
                             </thead>
                             <tbody id="fixed-tbody-루리" class="divide-y divide-slate-100"></tbody>
@@ -507,10 +543,10 @@
                         <table class="w-full text-left table-fixed">
                             <thead class="text-sm text-slate-500 bg-slate-50 border-b border-slate-200 sticky top-0 shadow-sm z-10">
                                 <tr>
-                                    <th class="w-24 px-4 py-4 font-semibold">카테고리</th>
-                                    <th class="px-4 py-4 font-semibold">항목명</th>
-                                    <th class="w-36 px-4 py-4 font-semibold text-right">월 금액</th>
-                                    <th class="w-14 px-4 py-4 font-semibold text-center">삭제</th>
+                                    <th class="w-0 sm:w-24 px-0 sm:px-4 py-4 font-semibold overflow-hidden">카테고리</th>
+                                    <th class="px-2 sm:px-4 py-4 font-semibold">항목명</th>
+                                    <th class="w-20 sm:w-36 px-2 sm:px-4 py-4 font-semibold text-right">월 금액</th>
+                                    <th class="w-10 sm:w-14 px-1 sm:px-4 py-4 font-semibold text-center">삭제</th>
                                 </tr>
                             </thead>
                             <tbody id="fixed-tbody-공통" class="divide-y divide-slate-100"></tbody>
@@ -535,11 +571,11 @@
                         <table class="w-full text-left table-fixed">
                             <thead class="text-sm text-slate-500 bg-slate-50 border-b border-slate-200">
                                 <tr>
-                                    <th class="w-28 px-6 py-4 font-semibold">담당</th>
-                                    <th class="w-44 px-6 py-4 font-semibold">계좌/유형</th>
-                                    <th class="px-6 py-4 font-semibold">종목/항목명</th>
-                                    <th class="w-48 px-6 py-4 font-semibold text-right">투자금액</th>
-                                    <th class="w-28 px-6 py-4 font-semibold text-center">관리</th>
+                                    <th class="w-14 sm:w-28 px-1 sm:px-6 py-4 font-semibold">담당</th>
+                                    <th class="w-0 sm:w-44 px-0 sm:px-6 py-4 font-semibold overflow-hidden">계좌/유형</th>
+                                    <th class="px-2 sm:px-6 py-4 font-semibold">종목/항목명</th>
+                                    <th class="w-24 sm:w-48 px-2 sm:px-6 py-4 font-semibold text-right">투자금액</th>
+                                    <th class="w-20 sm:w-28 px-1 sm:px-6 py-4 font-semibold text-center">관리</th>
                                 </tr>
                             </thead>
                             <tbody id="invest-tbody" class="divide-y divide-slate-100"></tbody>
@@ -1106,7 +1142,7 @@
             const esc = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
             return `
                 <tr class="hover:bg-slate-50/80 transition border-b border-slate-100">
-                    <td class="px-4 py-3">
+                    <td class="px-0 sm:px-4 py-3 overflow-hidden">
                         <input type="text" value="${esc(item.category)}" class="w-full bg-transparent border border-transparent hover:border-slate-200 focus:border-indigo-500 focus:bg-white px-2 py-1 rounded-lg outline-none text-slate-600 font-medium text-sm transition"
                             onblur="updateFixedField('${item.id}', 'category', this.value)"
                             onfocus="openCategoryDropdown(this, 'expense', (v) => updateFixedField('${item.id}', 'category', v))"
@@ -1114,19 +1150,20 @@
                             oninput="filterCategoryDropdown(this)"
                             onkeydown="handleCategoryKeydown(event)">
                     </td>
-                    <td class="px-4 py-3">
+                    <td class="px-2 sm:px-4 py-3">
+                        <p class="sm:hidden text-[10px] text-slate-400 font-medium truncate px-2">${esc(item.category)}</p>
                         <input type="text" value="${esc(item.name)}" class="w-full bg-transparent border border-transparent hover:border-slate-200 focus:border-indigo-500 focus:bg-white px-2 py-1 rounded-lg outline-none text-slate-800 font-semibold text-sm transition"
                             onblur="updateFixedField('${item.id}', 'name', this.value)" onkeydown="if(event.key==='Enter') this.blur()">
                     </td>
-                    <td class="px-4 py-3">
+                    <td class="px-1 sm:px-4 py-3">
                         <div class="flex items-center justify-end font-bold text-rose-600 text-sm">
-                            <span class="mr-1 opacity-70">-</span>
-                            <input type="text" inputmode="numeric" value="${(parseInt(item.amount) || 0).toLocaleString()}" class="w-24 bg-transparent text-right border border-transparent hover:border-slate-200 focus:border-indigo-500 focus:bg-white px-2 py-1 rounded-lg outline-none font-bold tracking-tight transition"
+                            <span class="mr-0.5 sm:mr-1 opacity-70">-</span>
+                            <input type="text" inputmode="numeric" value="${(parseInt(item.amount) || 0).toLocaleString()}" class="flex-1 min-w-0 bg-transparent text-right border border-transparent hover:border-slate-200 focus:border-indigo-500 focus:bg-white px-1 sm:px-2 py-1 rounded-lg outline-none font-bold tracking-tight transition"
                                 oninput="formatAmountInput(this)"
                                 onblur="updateFixedField('${item.id}', 'amount', this.value.replace(/,/g, ''))" onkeydown="if(event.key==='Enter') this.blur()">
                         </div>
                     </td>
-                    <td class="px-4 py-3 text-center">
+                    <td class="px-1 sm:px-4 py-3 text-center">
                         <button onclick="deleteFixedItem('${item.id}')" class="p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                     </td>
                 </tr>`;
@@ -1487,7 +1524,7 @@
             let badgeColor = item.user === '하은' ? 'bg-purple-100 text-purple-700' : item.user === '루리' ? 'bg-amber-100 text-amber-700' : 'bg-slate-200 text-slate-700';
             let amountClass = type === 'income' ? 'text-blue-600' : type === 'expense' ? 'text-rose-600' : 'text-purple-600';
             let sign = type === 'income' ? '+' : type === 'expense' ? '-' : '';
-            let pad = showUser ? 'px-6' : 'px-4';
+            let pad = showUser ? 'px-2 sm:px-6' : 'px-2 sm:px-4';
 
             // 투자: 이번 달 값이 "대체"되어 있으면(더하는 게 아니라 교체) 기본금액은 건드리지 못하게 잠그고 참고용으로만 작게 표시
             const hasMonthlyOverride = type === 'invest' && item.monthlyInvested && item.monthlyOverrideAmount != null;
@@ -1495,7 +1532,7 @@
                 ? `<div class="text-[10px] text-purple-500 font-semibold text-right mt-0.5">기본 ₩${(parseInt(item.amount) || 0).toLocaleString()} (유지됨)</div>`
                 : '';
             const investMonthlyBtn = type === 'invest'
-                ? `<button onclick="openInvestExtraModal('${item.id}')" class="w-full text-[10px] font-bold px-2 py-1 rounded-lg transition ${hasMonthlyOverride ? 'bg-emerald-50 text-emerald-600 hover:bg-emerald-100' : 'bg-purple-50 text-purple-600 hover:bg-purple-100'}">${hasMonthlyOverride ? `✓ ${currentMonth}월 완료` : `${currentMonth}월 투자`}</button>`
+                ? `<button onclick="openInvestExtraModal('${item.id}')" class="w-full whitespace-nowrap text-[9px] sm:text-[10px] font-bold px-1 py-1 rounded-lg transition ${hasMonthlyOverride ? 'bg-emerald-50 text-emerald-600 hover:bg-emerald-100' : 'bg-purple-50 text-purple-600 hover:bg-purple-100'}">${hasMonthlyOverride ? `✓ ${currentMonth}월 완료` : `${currentMonth}월 투자`}</button>`
                 : '';
             const investAmountLocked = hasMonthlyOverride;
             const investDisplayAmount = hasMonthlyOverride ? item.monthlyOverrideAmount : item.amount;
@@ -1503,14 +1540,14 @@
             return `
                 <tr class="hover:bg-slate-50/80 transition border-b border-slate-100">
                     ${showUser ? `
-                    <td class="px-6 py-3">
-                        <select onchange="updateInlineData('${type}', '${item.id}', 'user', this.value)" class="${badgeColor} px-2.5 py-1 rounded-md text-xs font-bold tracking-wide outline-none border border-transparent hover:border-slate-300 bg-opacity-100 cursor-pointer transition">
+                    <td class="px-1 sm:px-6 py-3">
+                        <select onchange="updateInlineData('${type}', '${item.id}', 'user', this.value)" class="${badgeColor} px-1.5 sm:px-2.5 py-1 rounded-md text-[10px] sm:text-xs font-bold tracking-wide outline-none border border-transparent hover:border-slate-300 bg-opacity-100 cursor-pointer transition">
                             <option value="하은" ${item.user === '하은' ? 'selected' : ''}>하은</option>
                             <option value="루리" ${item.user === '루리' ? 'selected' : ''}>루리</option>
                             <option value="공통" ${item.user === '공통' ? 'selected' : ''}>공통</option>
                         </select>
                     </td>` : ''}
-                    <td class="${pad} py-3">
+                    <td class="px-0 ${pad.split(' ')[1]} py-3 overflow-hidden">
                         <input type="text" value="${item.category}"
                             class="w-full bg-transparent border border-transparent hover:border-slate-200 focus:border-blue-500 focus:bg-white px-2 py-1 rounded-lg outline-none text-slate-600 font-medium text-sm transition"
                             onblur="updateInlineData('${type}', '${item.id}', 'category', this.value)"
@@ -1520,6 +1557,7 @@
                             onkeydown="handleCategoryKeydown(event)">
                     </td>
                     <td class="${pad} py-3">
+                        <p class="sm:hidden text-[10px] text-slate-400 font-medium truncate px-2">${escapeHtml(item.category || '')}</p>
                         <div class="flex items-center gap-1.5">
                             <input type="text" value="${item.name}"
                                 class="flex-1 min-w-0 w-full bg-transparent border border-transparent hover:border-slate-200 focus:border-blue-500 focus:bg-white px-2 py-1 rounded-lg outline-none text-slate-800 font-semibold text-sm transition"
@@ -1529,16 +1567,16 @@
                     </td>
                     <td class="${pad} py-3">
                         <div class="flex items-center justify-end font-bold ${amountClass} text-sm">
-                            <span class="mr-1 opacity-70">${sign}</span>
+                            <span class="mr-0.5 sm:mr-1 opacity-70">${sign}</span>
                             <input type="text" inputmode="numeric" value="${(parseInt(type === 'invest' ? investDisplayAmount : item.amount) || 0).toLocaleString()}"
                                 ${investAmountLocked ? 'readonly title="이번 달 투자금이 대체된 항목은 기본 금액을 직접 수정할 수 없어요. N월 투자 버튼에서 제거 후 다시 시도하세요."' : ''}
-                                class="w-28 bg-transparent text-right border border-transparent px-2 py-1 rounded-lg outline-none font-bold tracking-tight transition ${investAmountLocked ? 'cursor-not-allowed' : 'hover:border-slate-200 focus:border-blue-500 focus:bg-white'}"
+                                class="flex-1 min-w-0 bg-transparent text-right border border-transparent px-1 sm:px-2 py-1 rounded-lg outline-none font-bold tracking-tight transition ${investAmountLocked ? 'cursor-not-allowed' : 'hover:border-slate-200 focus:border-blue-500 focus:bg-white'}"
                                 ${investAmountLocked ? '' : `oninput="formatAmountInput(this)" onblur="updateInlineData('${type}', '${item.id}', 'amount', this.value.replace(/,/g, ''))"`}
                                 onkeydown="if(event.key==='Enter') this.blur()">
                         </div>
                         ${investExtraBreakdown}
                     </td>
-                    <td class="${pad} py-3 text-center">
+                    <td class="px-1 ${pad.split(' ')[1]} py-3 text-center">
                         <div class="flex flex-col items-center gap-1.5">
                             ${investMonthlyBtn}
                             <button onclick="deleteItem('${type}', '${item.id}')" class="p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition">
