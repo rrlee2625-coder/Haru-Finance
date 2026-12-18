@@ -1476,6 +1476,18 @@
         }
 
         function setLivingMode(m) { livingMode = m; renderLiving(); }
+
+        // "어디에 많이 썼을까?"에서 카테고리를 누르면 사용 내역을 그 카테고리만 보여줌 (다시 누르면 전체)
+        const livingCategoryFilter = { shared: null, personal: null };
+        function toggleLivingCategoryFilter(cat) {
+            livingCategoryFilter[livingMode] = livingCategoryFilter[livingMode] === cat ? null : cat;
+            renderLivingBreakdown();
+            renderLivingList();
+            lucide.createIcons();
+            if (livingCategoryFilter[livingMode] && window.innerWidth < 768) {
+                document.getElementById('living-list').closest('.bg-white').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
         function selectLivingCategory(c) { livingSelectedCategory[livingMode] = c; renderLivingChips(); }
 
         function toggleNewLivingCategory() {
@@ -1513,17 +1525,19 @@
             const total = Object.values(catMap).reduce((s, v) => s + v, 0);
             const hasPrev = prevItems.length > 0;
             document.getElementById('living-breakdown-sub').innerText = hasPrev
-                ? '많이 쓴 순서 · 지난달보다 늘어난 곳은 빨간색으로 표시돼요'
-                : '많이 쓴 순서 (지난달 기록이 쌓이면 지난달과 비교해서 보여줘요)';
+                ? '많이 쓴 순서 · 지난달보다 늘어난 곳은 빨간색 · 누르면 그 내역만 보여요'
+                : '많이 쓴 순서 · 누르면 그 내역만 보여요 (지난달 기록이 쌓이면 지난달과 비교해줘요)';
 
             const entries = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
             if (!entries.length) {
                 el.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">아직 기록이 없어요</p>`;
                 return;
             }
+            const active = livingCategoryFilter[livingMode];
             el.innerHTML = entries.map(([cat, amt]) => {
                 const pct = total > 0 ? Math.round(amt / total * 100) : 0;
                 const color = getCategoryColor(cat);
+                const rowState = active === cat ? 'bg-orange-50 ring-1 ring-orange-200' : active ? 'opacity-40 hover:opacity-70' : 'hover:bg-slate-50';
                 let delta = '';
                 if (hasPrev) {
                     const diff = amt - (prevMap[cat] || 0);
@@ -1532,9 +1546,9 @@
                     else delta = `<span class="text-slate-400">지난달과 같음</span>`;
                 }
                 return `
-                    <div class="py-2">
+                    <div data-cat="${escAttr(cat)}" onclick="toggleLivingCategoryFilter(this.dataset.cat)" class="py-2 px-2 -mx-2 rounded-xl cursor-pointer transition ${rowState}">
                         <div class="flex items-center justify-between gap-2 text-sm">
-                            <span class="flex items-center gap-2 min-w-0"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${color}"></span><span class="font-semibold text-slate-700 truncate">${escapeHtml(cat)}</span></span>
+                            <span class="flex items-center gap-2 min-w-0"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${color}"></span><span class="font-semibold text-slate-700 truncate">${escapeHtml(cat)}</span>${active === cat ? '<i data-lucide="filter" class="w-3 h-3 text-orange-500 shrink-0"></i>' : ''}</span>
                             <span class="shrink-0"><b class="text-slate-800">${wonText(amt)}</b> <span class="text-xs text-slate-400 ml-1">${pct}%</span></span>
                         </div>
                         <div class="h-1.5 bg-slate-100 rounded-full mt-1.5 overflow-hidden"><div class="h-full rounded-full" style="width:${pct}%;background-color:${color}"></div></div>
@@ -1546,7 +1560,16 @@
         function renderLivingList() {
             const el = document.getElementById('living-list');
             if (!el) return;
-            const items = modeEntries(monthData.living);
+            const all = modeEntries(monthData.living);
+            let active = livingCategoryFilter[livingMode];
+            if (active && !all.some(l => l.category === active)) active = livingCategoryFilter[livingMode] = null;
+            const items = active ? all.filter(l => l.category === active) : all;
+            const filterBar = active
+                ? `<div class="flex items-center justify-between gap-2 bg-orange-50 text-orange-700 rounded-xl px-3 py-2 mb-2 text-xs font-bold">
+                        <span class="truncate">${escapeHtml(active)}만 보는 중 · ${items.length}건 ${wonText(items.reduce((s, l) => s + (parseInt(l.amount) || 0), 0))}</span>
+                        <button type="button" onclick="toggleLivingCategoryFilter(livingCategoryFilter[livingMode])" class="shrink-0 flex items-center gap-0.5 text-orange-500 hover:text-orange-700">전체 보기 <i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+                   </div>`
+                : '';
             if (!items.length) {
                 el.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">아직 기록이 없어요</p>`;
                 return;
@@ -1587,6 +1610,7 @@
                         ${rows}
                     </div>`;
             }).join('');
+            if (filterBar) el.insertAdjacentHTML('afterbegin', filterBar);
         }
 
         function renderLiving() {
@@ -1709,10 +1733,31 @@
             });
         }
 
+        // 다시 그려도 펼쳐 둔 칸(통장 설정, 쌓인 돈, 고정비별 통장 지정)은 열린 채로 유지
+        const openAccountDetails = new Set();
+        function rememberDetails(el) {
+            if (el.open) openAccountDetails.add(el.dataset.key); else openAccountDetails.delete(el.dataset.key);
+        }
+        function detailsAttrs(key) {
+            return `data-key="${key}" ontoggle="rememberDetails(this)" ${openAccountDetails.has(key) ? 'open' : ''}`;
+        }
+
+        // 입력칸에서 다른 입력칸으로 넘어가며 저장될 때, 다시 그린 뒤에도 새로 누른 칸에 커서를 그대로 둠
+        function rerenderAccountsKeepingFocus() {
+            setTimeout(() => {
+                const area = document.getElementById('account-area');
+                const ae = document.activeElement;
+                const keepId = ae && ae.id && area && area.contains(ae) ? ae.id : null;
+                renderAccounts();
+                const again = keepId && document.getElementById(keepId);
+                if (again) again.focus();
+            }, 0);
+        }
+
         function savePrivate(mutator, message) {
             const next = mutator(JSON.parse(JSON.stringify(privateData)));
             privateData = next;
-            renderAccounts();
+            rerenderAccountsKeepingFocus();
             privateRef().set(next).then(() => { if (message) showToast(message); })
                 .catch(err => { console.error(err); showToast('저장에 실패했어요. 잠시 후 다시 시도해주세요'); });
         }
@@ -1777,7 +1822,7 @@
             return `
                 <div class="rounded-2xl border border-sky-100 bg-sky-50/60 p-4">
                     <div class="flex items-center justify-between gap-2">
-                        <input type="text" value="${escAttr(acc.name)}" class="flex-1 min-w-0 bg-transparent border border-transparent hover:border-sky-200 focus:border-sky-400 focus:bg-white rounded-lg px-1.5 py-1 text-sm font-bold text-sky-800 outline-none"
+                        <input type="text" id="acc-name-${acc.id}" value="${escAttr(acc.name)}" class="flex-1 min-w-0 bg-transparent border border-transparent hover:border-sky-200 focus:border-sky-400 focus:bg-white rounded-lg px-1.5 py-1 text-sm font-bold text-sky-800 outline-none"
                             onblur="updateAccount('${acc.id}', 'name', this.value)" onkeydown="if(event.key==='Enter') this.blur()">
                         <button onclick="deleteAccount('${acc.id}')" class="p-1 text-slate-300 hover:text-rose-500 rounded-lg transition shrink-0" title="통장 삭제"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                     </div>
@@ -1786,29 +1831,29 @@
                         <span class="text-xs font-bold text-slate-500">이번 달 남은 돈</span>
                         <span class="text-lg font-extrabold ${net < 0 ? 'text-rose-600' : 'text-emerald-600'}">${signedWon(net)}</span>
                     </div>
-                    <details class="mt-2 bg-white rounded-lg px-3 py-2 text-xs text-slate-500">
+                    <details ${detailsAttrs('hist-' + acc.id)} class="mt-2 bg-white rounded-lg px-3 py-2 text-xs text-slate-500">
                         <summary class="cursor-pointer flex justify-between font-bold text-slate-700"><span>${monthLabel(start)}부터 쌓인 돈</span><span class="${total < 0 ? 'text-rose-600' : 'text-emerald-600'}">${loading ? '계산 중…' : wonText(total).replace('₩-', '-₩')}</span></summary>
                         <div class="mt-1.5 space-y-1">${history.map(([id, n]) => `<div class="flex justify-between"><span>${monthLabel(id)}</span><span>${monthDataFor(id) === undefined ? '…' : signedWon(n)}</span></div>`).join('') || '<p>보고 있는 달이 시작 달보다 앞이에요</p>'}</div>
                     </details>
-                    <details class="mt-2 text-xs text-slate-500">
+                    <details ${detailsAttrs('set-' + acc.id)} class="mt-2 text-xs text-slate-500">
                         <summary class="cursor-pointer font-semibold text-sky-700">통장 설정</summary>
                         <div class="mt-2 space-y-2 bg-white rounded-lg p-3">
-                            <label class="flex items-center gap-2"><input type="checkbox" ${acc.receivesIncome ? 'checked' : ''} onchange="updateAccount('${acc.id}', 'receivesIncome', this.checked)" class="w-4 h-4 accent-sky-600"> 월급(내 수입)이 들어오는 통장</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" id="acc-income-${acc.id}" ${acc.receivesIncome ? 'checked' : ''} onchange="updateAccount('${acc.id}', 'receivesIncome', this.checked)" class="w-4 h-4 accent-sky-600"> 월급(내 수입)이 들어오는 통장</label>
                             <div class="flex items-center gap-1.5 flex-wrap">
                                 <span>매달</span>
-                                <select onchange="updateAccount('${acc.id}', 'transferFrom', this.value)" class="border border-slate-200 rounded-md px-1.5 py-1 bg-slate-50 outline-none">
+                                <select id="acc-from-${acc.id}" onchange="updateAccount('${acc.id}', 'transferFrom', this.value)" class="border border-slate-200 rounded-md px-1.5 py-1 bg-slate-50 outline-none">
                                     <option value="">이체 안 받음</option>
                                     ${others.map(o => `<option value="${o.id}" ${acc.transferFrom === o.id ? 'selected' : ''}>${escapeHtml(o.name)}</option>`).join('')}
                                 </select>
                                 <span>에서</span>
-                                <input type="text" inputmode="numeric" value="${(parseInt(acc.transferAmount) || 0).toLocaleString()}" oninput="formatAmountInput(this)"
+                                <input type="text" id="acc-amt-${acc.id}" inputmode="numeric" value="${(parseInt(acc.transferAmount) || 0).toLocaleString()}" oninput="formatAmountInput(this)"
                                     onblur="updateAccount('${acc.id}', 'transferAmount', this.value)" onkeydown="if(event.key==='Enter') this.blur()"
                                     class="w-24 border border-slate-200 rounded-md px-1.5 py-1 text-right outline-none">
                                 <span>원 받기</span>
                             </div>
                             <div class="flex items-center gap-1.5">
                                 <span>쌓인 돈 계산 시작</span>
-                                <input type="month" value="${start}" onchange="updateAccount('${acc.id}', 'startMonth', this.value)" class="border border-slate-200 rounded-md px-1.5 py-1 outline-none">
+                                <input type="month" id="acc-start-${acc.id}" value="${start}" onchange="updateAccount('${acc.id}', 'startMonth', this.value)" class="border border-slate-200 rounded-md px-1.5 py-1 outline-none">
                             </div>
                         </div>
                     </details>
@@ -1868,13 +1913,13 @@
                         <p class="text-sm font-semibold text-slate-700 truncate">${escapeHtml(r.name)}</p>
                     </div>
                     <span class="text-xs font-bold text-rose-600 shrink-0">${(parseInt(r.amount) || 0).toLocaleString()}</span>
-                    <select onchange="setFixedAccount('${r.id}', this.value)" class="shrink-0 w-24 text-xs font-bold border border-slate-200 rounded-md px-1.5 py-1 outline-none ${accountById(privateData.links[r.id]) ? 'bg-sky-50 text-sky-700' : 'bg-slate-50 text-slate-400'}">
+                    <select id="link-${r.id}" onchange="setFixedAccount('${r.id}', this.value)" class="shrink-0 w-24 text-xs font-bold border border-slate-200 rounded-md px-1.5 py-1 outline-none ${accountById(privateData.links[r.id]) ? 'bg-sky-50 text-sky-700' : 'bg-slate-50 text-slate-400'}">
                         <option value="">미지정</option>
                         ${privateData.accounts.map(a => `<option value="${a.id}" ${privateData.links[r.id] === a.id ? 'selected' : ''}>${escapeHtml(a.name)}</option>`).join('')}
                     </select>
                 </div>`).join('');
             return `
-                <details class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                <details ${detailsAttrs('links')} class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
                     <summary class="cursor-pointer text-base font-bold text-slate-800 flex items-center justify-between gap-2">
                         <span class="flex items-center gap-2"><i data-lucide="link" class="w-4 h-4 text-sky-500"></i> 고정비별 출금 통장 지정</span>
                         <span class="text-xs font-semibold ${unassigned ? 'text-rose-500' : 'text-emerald-600'}">${unassigned ? `미지정 ${unassigned}건` : '모두 지정됨'}</span>
