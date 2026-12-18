@@ -1068,6 +1068,8 @@
 
         function recurringRef() { return db.collection('finance_monthly').doc(RECURRING_DOC_ID); }
 
+        // 불러오기에 실패하면 빈 목록이 아니라 에러로 끝냄 — 빈 목록으로 처리하면 고정비 없는 새 달이 만들어지거나,
+        // 고정비 추가 시 기존 목록 전체가 새 항목 하나로 덮어써질 수 있음
         function getRecurringItems() {
             return recurringRef().get().then(d => {
                 const data = d.exists ? d.data() : {};
@@ -1079,7 +1081,7 @@
                     if (!have.has(e.id)) items.push({ id: e.id, user: e.user, category: e.category, name: e.name, amount: e.amount });
                 });
                 return recurringRef().set({ items, defaultsMerged: true }).then(() => items);
-            }).catch(err => { console.warn('고정비 목록을 불러오지 못했습니다', err); return []; });
+            });
         }
 
         function saveFixedItems(items) {
@@ -1967,7 +1969,8 @@
             recurringRef().onSnapshot(doc => {
                 const data = doc.exists ? doc.data() : null;
                 if (!data || !data.defaultsMerged) {
-                    getRecurringItems().then(items => { fixedItems = items; renderFixed(); });
+                    getRecurringItems().then(items => { fixedItems = items; renderFixed(); })
+                        .catch(err => console.error('고정비 목록을 불러오지 못했습니다', err));
                     return;
                 }
                 fixedItems = data.items || [];
@@ -2036,6 +2039,9 @@
                         const created = buildNewMonthData(rec);
                         if (getDocId() === newId) { monthData = created; renderUI(); }
                         return docRef.set(created);
+                    }).catch(err => {
+                        console.error(err);
+                        showToast('고정비를 불러오지 못해서 이번 달을 아직 만들지 않았어요. 새로고침해주세요');
                     }).finally(() => creatingMonths.delete(newId));
                     return;
                 }
