@@ -77,6 +77,9 @@
             <button onclick="switchTab('fixed')" id="nav-fixed" class="nav-btn w-full flex items-center gap-3 pl-9 pr-4 py-2.5 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-medium text-left text-sm">
                 <i data-lucide="repeat" class="w-4 h-4 text-indigo-400"></i> 고정비 관리 <span class="ml-auto text-[10px] font-bold text-indigo-300 bg-indigo-500/20 px-1.5 py-0.5 rounded">매월</span>
             </button>
+            <button onclick="switchTab('living')" id="nav-living" class="nav-btn w-full flex items-center gap-3 px-4 py-3 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-medium text-left">
+                <i data-lucide="shopping-basket" class="w-5 h-5 text-orange-400"></i> 생활비 가계부
+            </button>
             <button onclick="switchTab('invest')" id="nav-invest" class="nav-btn w-full flex items-center gap-3 px-4 py-3 hover:bg-slate-800 hover:text-white rounded-xl transition-all font-medium text-left">
                 <i data-lucide="line-chart" class="w-5 h-5 text-purple-400"></i> 투자 내역
             </button>
@@ -89,7 +92,7 @@
         </nav>
     </aside>
 
-    <div class="flex-1 flex flex-col h-full relative">
+    <div class="flex-1 min-w-0 flex flex-col h-full relative">
         
         <header class="h-20 bg-white border-b border-slate-200 flex items-center justify-between px-4 md:px-8 z-10 shrink-0">
             <div class="flex items-center gap-2 md:gap-3">
@@ -257,7 +260,7 @@
                             <thead class="text-sm text-slate-500 bg-slate-50 border-b border-slate-200">
                                 <tr>
                                     <th class="w-14 sm:w-28 px-1 sm:px-6 py-4 font-semibold">담당</th>
-                                    <th class="w-0 sm:w-44 px-0 sm:px-6 py-4 font-semibold overflow-hidden">카테고리</th>
+                                    <th class="w-0 sm:w-44 px-0 sm:px-6 py-4 font-semibold overflow-hidden whitespace-nowrap">카테고리</th>
                                     <th class="px-2 sm:px-6 py-4 font-semibold">항목명</th>
                                     <th class="w-24 sm:w-48 px-2 sm:px-6 py-4 font-semibold text-right">금액</th>
                                     <th class="w-12 sm:w-20 px-1 sm:px-6 py-4 font-semibold text-center">삭제</th>
@@ -301,7 +304,7 @@
                                         <th colspan="4" class="px-4 py-2 text-xs font-bold text-indigo-700"><span class="inline-flex items-center gap-1"><i data-lucide="repeat" class="w-3 h-3"></i> 고정비</span></th>
                                     </tr>
                                     <tr class="text-sm text-slate-500 bg-slate-50 border-b border-slate-200">
-                                        <th class="px-0 sm:px-4 py-3 font-semibold overflow-hidden">카테고리</th>
+                                        <th class="px-0 sm:px-4 py-3 font-semibold overflow-hidden whitespace-nowrap">카테고리</th>
                                         <th class="px-2 sm:px-4 py-3 font-semibold">항목명</th>
                                         <th class="w-20 sm:w-36 px-2 sm:px-4 py-3 font-semibold text-right">금액</th>
                                         <th class="w-10 sm:w-14 px-1 sm:px-4 py-3 font-semibold text-center">삭제</th>
@@ -321,7 +324,7 @@
                                         <th colspan="4" class="px-4 py-2 text-xs font-bold text-amber-700"><span class="inline-flex items-center gap-1"><i data-lucide="plus-circle" class="w-3 h-3"></i> 추가지출</span></th>
                                     </tr>
                                     <tr class="text-sm text-slate-500 bg-slate-50 border-b border-slate-200">
-                                        <th class="px-0 sm:px-4 py-3 font-semibold overflow-hidden">카테고리</th>
+                                        <th class="px-0 sm:px-4 py-3 font-semibold overflow-hidden whitespace-nowrap">카테고리</th>
                                         <th class="px-2 sm:px-4 py-3 font-semibold">항목명</th>
                                         <th class="w-20 sm:w-36 px-2 sm:px-4 py-3 font-semibold text-right">금액</th>
                                         <th class="w-10 sm:w-14 px-1 sm:px-4 py-3 font-semibold text-center">삭제</th>
@@ -357,7 +360,7 @@
                                         <th colspan="4" class="px-4 py-2 text-xs font-bold text-indigo-700"><span class="inline-flex items-center gap-1"><i data-lucide="repeat" class="w-3 h-3"></i> 고정비</span></th>
                                     </tr>
                                     <tr class="text-sm text-slate-500 bg-slate-50 border-b border-slate-200">
-                                        <th class="px-0 sm:px-4 py-3 font-semibold overflow-hidden">카테고리</th>
+                                        <th class="px-0 sm:px-4 py-3 font-semibold overflow-hidden whitespace-nowrap">카테고리</th>
                                         <th class="px-2 sm:px-4 py-3 font-semibold">항목명</th>
                                         <th class="w-20 sm:w-36 px-2 sm:px-4 py-3 font-semibold text-right">금액</th>
                                         <th class="w-10 sm:w-14 px-1 sm:px-4 py-3 font-semibold text-center">삭제</th>
@@ -377,7 +380,7 @@
                                         <th colspan="4" class="px-4 py-2 text-xs font-bold text-amber-700"><span class="inline-flex items-center gap-1"><i data-lucide="plus-circle" class="w-3 h-3"></i> 추가지출</span></th>
                                     </tr>
                                     <tr class="text-sm text-slate-500 bg-slate-50 border-b border-slate-200">
-                                        <th class="px-0 sm:px-4 py-3 font-semibold overflow-hidden">카테고리</th>
+                                        <th class="px-0 sm:px-4 py-3 font-semibold overflow-hidden whitespace-nowrap">카테고리</th>
                                         <th class="px-2 sm:px-4 py-3 font-semibold">항목명</th>
                                         <th class="w-20 sm:w-36 px-2 sm:px-4 py-3 font-semibold text-right">금액</th>
                                         <th class="w-10 sm:w-14 px-1 sm:px-4 py-3 font-semibold text-center">삭제</th>
@@ -415,7 +418,7 @@
                                     <th colspan="4" class="px-4 py-2 text-xs font-bold text-indigo-700"><span class="inline-flex items-center gap-1"><i data-lucide="repeat" class="w-3 h-3"></i> 고정비</span></th>
                                 </tr>
                                 <tr class="text-sm text-slate-500 bg-slate-50 border-b border-slate-200">
-                                    <th class="px-0 sm:px-4 py-3 font-semibold overflow-hidden">카테고리</th>
+                                    <th class="px-0 sm:px-4 py-3 font-semibold overflow-hidden whitespace-nowrap">카테고리</th>
                                     <th class="px-2 sm:px-4 py-3 font-semibold">항목명</th>
                                     <th class="w-20 sm:w-36 px-2 sm:px-4 py-3 font-semibold text-right">금액</th>
                                     <th class="w-10 sm:w-14 px-1 sm:px-4 py-3 font-semibold text-center">삭제</th>
@@ -435,7 +438,7 @@
                                     <th colspan="4" class="px-4 py-2 text-xs font-bold text-amber-700"><span class="inline-flex items-center gap-1"><i data-lucide="plus-circle" class="w-3 h-3"></i> 추가지출</span></th>
                                 </tr>
                                 <tr class="text-sm text-slate-500 bg-slate-50 border-b border-slate-200">
-                                    <th class="px-0 sm:px-4 py-3 font-semibold overflow-hidden">카테고리</th>
+                                    <th class="px-0 sm:px-4 py-3 font-semibold overflow-hidden whitespace-nowrap">카테고리</th>
                                     <th class="px-2 sm:px-4 py-3 font-semibold">항목명</th>
                                     <th class="w-20 sm:w-36 px-2 sm:px-4 py-3 font-semibold text-right">금액</th>
                                     <th class="w-10 sm:w-14 px-1 sm:px-4 py-3 font-semibold text-center">삭제</th>
@@ -488,7 +491,7 @@
                         <table class="w-full text-left table-fixed">
                             <thead class="text-sm text-slate-500 bg-slate-50 border-b border-slate-200 sticky top-0 shadow-sm z-10">
                                 <tr>
-                                    <th class="w-0 sm:w-24 px-0 sm:px-4 py-4 font-semibold overflow-hidden">카테고리</th>
+                                    <th class="w-0 sm:w-24 px-0 sm:px-4 py-4 font-semibold overflow-hidden whitespace-nowrap">카테고리</th>
                                     <th class="px-2 sm:px-4 py-4 font-semibold">항목명</th>
                                     <th class="w-20 sm:w-36 px-2 sm:px-4 py-4 font-semibold text-right">월 금액</th>
                                     <th class="w-10 sm:w-14 px-1 sm:px-4 py-4 font-semibold text-center">삭제</th>
@@ -515,7 +518,7 @@
                         <table class="w-full text-left table-fixed">
                             <thead class="text-sm text-slate-500 bg-slate-50 border-b border-slate-200 sticky top-0 shadow-sm z-10">
                                 <tr>
-                                    <th class="w-0 sm:w-24 px-0 sm:px-4 py-4 font-semibold overflow-hidden">카테고리</th>
+                                    <th class="w-0 sm:w-24 px-0 sm:px-4 py-4 font-semibold overflow-hidden whitespace-nowrap">카테고리</th>
                                     <th class="px-2 sm:px-4 py-4 font-semibold">항목명</th>
                                     <th class="w-20 sm:w-36 px-2 sm:px-4 py-4 font-semibold text-right">월 금액</th>
                                     <th class="w-10 sm:w-14 px-1 sm:px-4 py-4 font-semibold text-center">삭제</th>
@@ -543,7 +546,7 @@
                         <table class="w-full text-left table-fixed">
                             <thead class="text-sm text-slate-500 bg-slate-50 border-b border-slate-200 sticky top-0 shadow-sm z-10">
                                 <tr>
-                                    <th class="w-0 sm:w-24 px-0 sm:px-4 py-4 font-semibold overflow-hidden">카테고리</th>
+                                    <th class="w-0 sm:w-24 px-0 sm:px-4 py-4 font-semibold overflow-hidden whitespace-nowrap">카테고리</th>
                                     <th class="px-2 sm:px-4 py-4 font-semibold">항목명</th>
                                     <th class="w-20 sm:w-36 px-2 sm:px-4 py-4 font-semibold text-right">월 금액</th>
                                     <th class="w-10 sm:w-14 px-1 sm:px-4 py-4 font-semibold text-center">삭제</th>
@@ -552,6 +555,59 @@
                             <tbody id="fixed-tbody-공통" class="divide-y divide-slate-100"></tbody>
                         </table>
                     </div>
+                </div>
+            </div>
+
+            <div id="tab-living" class="tab-content max-w-5xl mx-auto space-y-4">
+                <div id="living-summary-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3"></div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                    <h3 class="text-base font-bold text-slate-800 mb-3 flex items-center gap-2">
+                        <i data-lucide="pencil-line" class="w-4 h-4 text-orange-500"></i> 쓴 돈 기록하기
+                    </h3>
+                    <form onsubmit="addLivingEntry(event)" class="space-y-3">
+                        <div class="flex items-center gap-2">
+                            <input type="date" id="living-date" class="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-xl text-sm outline-none focus:border-orange-400 bg-slate-50">
+                            <div id="living-user-btns" class="flex bg-slate-100 rounded-xl p-1 shrink-0"></div>
+                        </div>
+                        <div id="living-cat-chips" class="flex flex-wrap gap-1.5"></div>
+                        <div id="living-new-cat-wrap" class="hidden">
+                            <input type="text" id="living-new-cat" placeholder="새 카테고리 이름 입력 후 Enter" autocomplete="off"
+                                class="w-full px-3 py-2 border border-orange-200 rounded-xl text-sm outline-none focus:border-orange-400"
+                                onkeydown="handleNewLivingCategoryKey(event)">
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="text" id="living-memo" placeholder="메모 (예: 이마트 장보기)" autocomplete="off"
+                                class="flex-1 min-w-0 px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:border-orange-400">
+                            <input type="text" inputmode="numeric" id="living-amount" placeholder="금액" autocomplete="off" oninput="formatAmountInput(this)"
+                                class="w-28 sm:w-36 px-3 py-2.5 border border-slate-200 rounded-xl text-sm text-right font-bold outline-none focus:border-orange-400">
+                            <button type="submit" class="bg-orange-500 hover:bg-orange-600 text-white p-2.5 rounded-xl shadow-md shadow-orange-500/20 transition shrink-0" title="기록하기">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                    <div id="living-filter-btns" class="flex bg-white border border-slate-200 rounded-xl p-1"></div>
+                    <span id="living-total-label" class="text-sm font-bold text-slate-600"></span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                        <h3 class="text-base font-bold text-slate-800 mb-1 flex items-center gap-2"><i data-lucide="bar-chart-3" class="w-4 h-4 text-orange-500"></i> 어디에 많이 썼을까?</h3>
+                        <p id="living-breakdown-sub" class="text-[11px] text-slate-400 mb-3"></p>
+                        <div id="living-breakdown"></div>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                        <h3 class="text-base font-bold text-slate-800 mb-3 flex items-center gap-2"><i data-lucide="receipt" class="w-4 h-4 text-orange-500"></i> 사용 내역 <span class="text-[11px] text-slate-400 font-normal">누르면 바로 수정돼요</span></h3>
+                        <div id="living-list" class="max-h-[60vh] overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-2 text-xs text-slate-500 leading-relaxed bg-white rounded-2xl border border-slate-200 px-4 py-3">
+                    <i data-lucide="info" class="w-4 h-4 text-slate-400 shrink-0 mt-0.5"></i>
+                    <p>고정비에 있는 <b>생활비</b> 금액은 이 달의 <b>예산</b>으로 쓰여요. 여기 기록한 돈이 예산 안이면 총 지출은 그대로이고, 예산을 넘으면 <b>넘은 만큼만</b> 총 지출에 더해져요 (같은 돈이 두 번 잡히지 않아요). 어떤 고정비를 예산으로 쓸지는 고정비 관리에서 <span class="text-teal-600 font-bold">예산</span> 버튼으로 바꿀 수 있어요. 큰 일회성 지출(가전, 여행 등 예산 밖 지출)은 지금처럼 지출 탭의 추가지출에 넣어주세요.</p>
                 </div>
             </div>
 
@@ -572,7 +628,7 @@
                             <thead class="text-sm text-slate-500 bg-slate-50 border-b border-slate-200">
                                 <tr>
                                     <th class="w-14 sm:w-28 px-1 sm:px-6 py-4 font-semibold">담당</th>
-                                    <th class="w-0 sm:w-44 px-0 sm:px-6 py-4 font-semibold overflow-hidden">계좌/유형</th>
+                                    <th class="w-0 sm:w-44 px-0 sm:px-6 py-4 font-semibold overflow-hidden whitespace-nowrap">계좌/유형</th>
                                     <th class="px-2 sm:px-6 py-4 font-semibold">종목/항목명</th>
                                     <th class="w-24 sm:w-48 px-2 sm:px-6 py-4 font-semibold text-right">투자금액</th>
                                     <th class="w-20 sm:w-28 px-1 sm:px-6 py-4 font-semibold text-center">관리</th>
@@ -860,7 +916,7 @@
         let chatMessages = [];
         let chatUnsubscribe = null;
         let chatIdentity = (() => { try { return localStorage.getItem('haru_chat_identity') || '하은'; } catch (e) { return '하은'; } })();
-        const CATEGORY_COLORS = ['#f43f5e', '#f97316', '#fbbf24', '#34d399', '#3b82f6', '#a78bfa', '#ec4899', '#14b8a6', '#6366f1', '#84cc16', '#0ea5e9', '#eab308'];
+        const CATEGORY_COLORS = ['#f43f5e', '#f97316', '#fbbf24', '#34d399', '#3b82f6', '#a78bfa', '#ec4899', '#14b8a6', '#6366f1', '#84cc16', '#0ea5e9', '#eab308', '#65a30d', '#0284c7', '#7c3aed', '#be123c', '#a16207', '#047857'];
 
         // 자주 쓰이는 주요 카테고리는 색상을 미리 고정 배정 (달이 바뀌거나 항목 순서가 섞여도 항상 같은 색 유지)
         const FIXED_CATEGORY_COLORS = {
@@ -875,7 +931,15 @@
             '저축': '#34d399',
             '기부': '#ec4899',
             '용돈': '#6366f1',
-            '기타': '#94a3b8'
+            '기타': '#94a3b8',
+            '외식': '#ef4444',
+            '카페/간식': '#ca8a04',
+            '생필품': '#06b6d4',
+            '쇼핑': '#d946ef',
+            '문화/여가': '#8b5cf6',
+            '의료/건강': '#0d9488',
+            '교통': '#eab308',
+            '경조사': '#db2777'
         };
 
         // 카테고리마다 항상 같은 색상이 배정되도록 고정 매핑 (그래프/리스트 간 색상 불일치 방지)
@@ -883,7 +947,9 @@
         let categoryColorIndex = 0;
         function getCategoryColor(category) {
             if (!(category in categoryColorMap)) {
-                categoryColorMap[category] = CATEGORY_COLORS[categoryColorIndex % CATEGORY_COLORS.length];
+                const used = new Set(Object.values(categoryColorMap));
+                const unused = CATEGORY_COLORS.find(c => !used.has(c));
+                categoryColorMap[category] = unused || CATEGORY_COLORS[categoryColorIndex % CATEGORY_COLORS.length];
                 categoryColorIndex++;
             }
             return categoryColorMap[category];
@@ -1064,6 +1130,7 @@
                 recurringId: r.id,
                 user: r.user, category: r.category, name: r.name, amount: r.amount
             }));
+            data.living = [];
             return data;
         }
 
@@ -1098,7 +1165,7 @@
         }
 
         function updateFixedField(id, field, value) {
-            value = field === 'amount' ? (parseInt(value) || 0) : String(value).trim();
+            value = field === 'amount' ? (parseInt(value) || 0) : field === 'budget' ? !!value : String(value).trim();
             const cur = fixedItems.find(r => r.id === id);
             if (!cur || cur[field] === value) return;
             const items = fixedItems.map(r => r.id === id ? { ...r, [field]: value } : r);
@@ -1140,6 +1207,11 @@
 
         function fixedRowHtml(item) {
             const esc = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+            // '생활비' 카테고리 항목(또는 이미 켜고 끈 항목)에만 예산 토글을 보여줘서 다른 행은 복잡해지지 않게 함
+            const budgetOn = isBudgetItem(item);
+            const budgetToggle = ((item.category || '').trim() === '생활비' || typeof item.budget === 'boolean')
+                ? `<button type="button" onclick="updateFixedField('${item.id}', 'budget', ${!budgetOn})" title="${budgetOn ? '생활비 예산으로 사용 중 (누르면 해제)' : '누르면 생활비 예산으로 사용'}" class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded transition ${budgetOn ? 'bg-teal-500 text-white' : 'bg-slate-100 text-slate-400 hover:bg-teal-50 hover:text-teal-600'}">예산</button>`
+                : '';
             return `
                 <tr class="hover:bg-slate-50/80 transition border-b border-slate-100">
                     <td class="px-0 sm:px-4 py-3 overflow-hidden">
@@ -1152,8 +1224,11 @@
                     </td>
                     <td class="px-2 sm:px-4 py-3">
                         <p class="sm:hidden text-[10px] text-slate-400 font-medium truncate px-2">${esc(item.category)}</p>
-                        <input type="text" value="${esc(item.name)}" class="w-full bg-transparent border border-transparent hover:border-slate-200 focus:border-indigo-500 focus:bg-white px-2 py-1 rounded-lg outline-none text-slate-800 font-semibold text-sm transition"
-                            onblur="updateFixedField('${item.id}', 'name', this.value)" onkeydown="if(event.key==='Enter') this.blur()">
+                        <div class="flex items-center gap-1">
+                            <input type="text" value="${esc(item.name)}" class="flex-1 min-w-0 w-full bg-transparent border border-transparent hover:border-slate-200 focus:border-indigo-500 focus:bg-white px-2 py-1 rounded-lg outline-none text-slate-800 font-semibold text-sm transition"
+                                onblur="updateFixedField('${item.id}', 'name', this.value)" onkeydown="if(event.key==='Enter') this.blur()">
+                            ${budgetToggle}
+                        </div>
                     </td>
                     <td class="px-1 sm:px-4 py-3">
                         <div class="flex items-center justify-end font-bold text-rose-600 text-sm">
@@ -1233,7 +1308,9 @@
             const total = items.reduce((s, i) => s + (parseInt(i.amount) || 0), 0);
             const rows = items.map(i => {
                 const badge = kind === 'expense'
-                    ? (isFixedItem(i)
+                    ? (i.virtual
+                        ? '<span class="ml-1 text-[9px] font-bold text-rose-600 bg-rose-50 px-1 py-0.5 rounded align-middle">생활비 초과</span>'
+                        : isFixedItem(i)
                         ? '<span class="ml-1 text-[9px] font-bold text-indigo-600 bg-indigo-50 px-1 py-0.5 rounded align-middle">고정비</span>'
                         : '<span class="ml-1 text-[9px] font-bold text-amber-600 bg-amber-50 px-1 py-0.5 rounded align-middle">추가</span>')
                     : '';
@@ -1264,7 +1341,7 @@
                 if (!incomeEl || !expenseEl || !summaryEl) return;
 
                 const incomes = monthData.incomes.filter(i => i.user === u).sort((a, b) => a.category.localeCompare(b.category));
-                const expenses = monthData.expenses.filter(e => e.user === u).sort((a, b) => a.category.localeCompare(b.category));
+                const expenses = effectiveExpenses(monthData).filter(e => e.user === u).sort((a, b) => a.category.localeCompare(b.category));
                 const totalIncome = incomes.reduce((s, i) => s + (parseInt(i.amount) || 0), 0);
                 const totalExpense = expenses.reduce((s, e) => s + (parseInt(e.amount) || 0), 0);
                 const balance = totalIncome - totalExpense;
@@ -1275,6 +1352,330 @@
                 expenseEl.innerHTML = personalLedgerTableHtml(expenses, 'expense');
             });
             lucide.createIcons();
+        }
+
+        // ===== 생활비 가계부 =====
+        // 고정비의 '생활비' 금액은 "예산(봉투)"으로 보고, 실제 쓴 돈은 월 문서의 living 배열에 따로 기록한다.
+        // 총 지출에는 예산을 넘긴 만큼만 더해서, 같은 돈이 고정비와 생활비 기록에 두 번 잡히지 않게 한다.
+        const LIVING_USERS = ['하은', '루리', '공통'];
+        const DEFAULT_LIVING_CATEGORIES = ['식비', '외식', '카페/간식', '생필품', '쇼핑', '문화/여가', '의료/건강', '교통', '경조사', '기타'];
+        let livingFilter = '전체';
+        let livingSelectedCategory = null;
+        let livingFormUser = null;
+        let prevMonthLiving = [];
+
+        // 명시적으로 켜고 끈 값이 우선, 없으면 '생활비' 카테고리이면서 이름에 '생활비'가 들어간 항목을 기본 예산으로 본다
+        function isBudgetItem(x) {
+            if (!x) return false;
+            if (typeof x.budget === 'boolean') return x.budget;
+            return (x.category || '').trim() === '생활비' && (x.name || '').includes('생활비');
+        }
+        function isBudgetExpense(e) {
+            if (typeof e.budget === 'boolean') return e.budget;
+            return isBudgetItem(fixedItems.find(r => r.id === linkId(e)) || e);
+        }
+
+        function livingSummary(data) {
+            const out = {};
+            LIVING_USERS.forEach(u => { out[u] = { budget: 0, spent: 0 }; });
+            (data.expenses || []).forEach(e => { if (out[e.user] && isBudgetExpense(e)) out[e.user].budget += parseInt(e.amount) || 0; });
+            (data.living || []).forEach(l => { if (out[l.user]) out[l.user].spent += parseInt(l.amount) || 0; });
+            return out;
+        }
+
+        // 예산 안에서 쓴 돈은 이미 고정비(예산 금액)로 잡혀 있으므로, 예산을 넘긴 금액만 가상의 지출 항목으로 만든다
+        function livingOverflowItems(data) {
+            const sum = livingSummary(data);
+            return LIVING_USERS.filter(u => sum[u].spent > sum[u].budget).map(u => ({
+                id: '__living_over_' + u, user: u, category: '생활비', name: '생활비 예산 초과분',
+                amount: sum[u].spent - sum[u].budget, virtual: true
+            }));
+        }
+        function effectiveExpenses(data) { return [...(data.expenses || []), ...livingOverflowItems(data)]; }
+
+        function livingCategories() {
+            const list = categoryOptions.living && categoryOptions.living.length ? categoryOptions.living : DEFAULT_LIVING_CATEGORIES;
+            return [...new Set(list)];
+        }
+
+        function monthDateRange() {
+            const mm = String(currentMonth).padStart(2, '0');
+            const last = new Date(currentYear, currentMonth, 0).getDate();
+            return { min: `${currentYear}-${mm}-01`, max: `${currentYear}-${mm}-${String(last).padStart(2, '0')}` };
+        }
+        function defaultLivingDate() {
+            const t = new Date();
+            if (t.getFullYear() === currentYear && t.getMonth() + 1 === currentMonth) {
+                return `${currentYear}-${String(currentMonth).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+            }
+            return monthDateRange().min;
+        }
+
+        function wonText(n) { return '₩' + (parseInt(n) || 0).toLocaleString(); }
+        function escAttr(v) { return escapeHtml(String(v == null ? '' : v)).replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+
+        function renderLivingSummary() {
+            const grid = document.getElementById('living-summary-grid');
+            if (!grid) return;
+            const sum = livingSummary(monthData);
+            const styles = {
+                '하은': 'border-purple-100 bg-purple-50/50 text-purple-700',
+                '루리': 'border-amber-100 bg-amber-50/50 text-amber-700',
+                '공통': 'border-slate-200 bg-slate-50/50 text-slate-600'
+            };
+            grid.innerHTML = LIVING_USERS
+                .filter(u => u !== '공통' || sum[u].budget > 0 || sum[u].spent > 0)
+                .map(u => {
+                    const { budget, spent } = sum[u];
+                    let bar = '', status;
+                    if (budget > 0) {
+                        const pct = Math.round(spent / budget * 100);
+                        const color = pct > 100 ? 'bg-rose-500' : pct >= 80 ? 'bg-amber-400' : 'bg-emerald-500';
+                        bar = `<div class="h-2 bg-white rounded-full mt-2 overflow-hidden border border-slate-100"><div class="h-full ${color} rounded-full" style="width:${Math.min(pct, 100)}%"></div></div>`;
+                        status = spent > budget
+                            ? `<p class="text-[11px] mt-1.5 font-bold text-rose-600">${wonText(spent - budget)} 초과 (${pct}%)</p>`
+                            : `<p class="text-[11px] mt-1.5 font-semibold text-emerald-600">남은 예산 ${wonText(budget - spent)} (${pct}%)</p>`;
+                    } else {
+                        status = `<p class="text-[11px] mt-1.5 text-slate-400">예산 미설정 · 쓴 만큼 지출에 반영돼요</p>`;
+                    }
+                    return `
+                        <div class="rounded-2xl border p-4 ${styles[u]}">
+                            <div class="flex items-baseline justify-between gap-2">
+                                <p class="text-sm font-bold">${u}</p>
+                                <p class="text-[11px] text-slate-400 truncate">예산 ${wonText(budget)}</p>
+                            </div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-1">${wonText(spent)}</p>
+                            ${bar}${status}
+                        </div>`;
+                }).join('');
+        }
+
+        function renderLivingForm() {
+            const dateEl = document.getElementById('living-date');
+            if (!dateEl) return;
+            const { min, max } = monthDateRange();
+            dateEl.min = min;
+            dateEl.max = max;
+            if (!dateEl.value || dateEl.value < min || dateEl.value > max) dateEl.value = defaultLivingDate();
+
+            if (!livingFormUser) livingFormUser = chatIdentity || '하은';
+            document.getElementById('living-user-btns').innerHTML = LIVING_USERS.map(u => {
+                const on = u === livingFormUser;
+                return `<button type="button" onclick="setLivingFormUser('${u}')" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition ${on ? 'bg-white text-slate-800 shadow-sm' : 'text-slate-400'}">${u}</button>`;
+            }).join('');
+            renderLivingChips();
+        }
+
+        function renderLivingChips() {
+            const el = document.getElementById('living-cat-chips');
+            if (!el) return;
+            el.innerHTML = livingCategories().map(c => {
+                const on = c === livingSelectedCategory;
+                return `<button type="button" data-cat="${escAttr(c)}" onclick="selectLivingCategory(this.dataset.cat)" class="px-3 py-1.5 rounded-full text-xs font-bold border transition ${on ? 'bg-orange-500 border-orange-500 text-white' : 'bg-white border-slate-200 text-slate-600 hover:border-orange-300'}">${escapeHtml(c)}</button>`;
+            }).join('') + `<button type="button" onclick="toggleNewLivingCategory()" class="px-3 py-1.5 rounded-full text-xs font-bold border border-dashed border-slate-300 text-slate-400 hover:text-orange-500 hover:border-orange-300 transition">+ 직접입력</button>`;
+        }
+
+        function setLivingFormUser(u) { livingFormUser = u; renderLivingForm(); }
+        function selectLivingCategory(c) { livingSelectedCategory = c; renderLivingChips(); }
+
+        function toggleNewLivingCategory() {
+            const wrap = document.getElementById('living-new-cat-wrap');
+            wrap.classList.toggle('hidden');
+            if (!wrap.classList.contains('hidden')) document.getElementById('living-new-cat').focus();
+        }
+
+        function handleNewLivingCategoryKey(e) {
+            if (e.key !== 'Enter') return;
+            e.preventDefault();
+            const input = e.target;
+            const value = input.value.trim();
+            if (!value) return;
+            const existing = livingCategories().find(c => normalizeCat(c) === normalizeCat(value));
+            if (!existing) {
+                categoryOptions.living = [...livingCategories(), value];
+                db.collection('finance_meta').doc('categories').set(categoryOptions);
+            }
+            livingSelectedCategory = existing || value;
+            input.value = '';
+            input.blur();
+            document.getElementById('living-new-cat-wrap').classList.add('hidden');
+            renderLivingChips();
+        }
+
+        function setLivingFilter(f) { livingFilter = f; renderLiving(); }
+
+        function filteredLiving(list) {
+            return livingFilter === '전체' ? list : list.filter(l => l.user === livingFilter);
+        }
+
+        function renderLivingBreakdown() {
+            const el = document.getElementById('living-breakdown');
+            if (!el) return;
+            const items = filteredLiving(monthData.living || []);
+            const prevItems = filteredLiving(prevMonthLiving);
+            const catMap = {}, prevMap = {};
+            items.forEach(l => { catMap[l.category] = (catMap[l.category] || 0) + (parseInt(l.amount) || 0); });
+            prevItems.forEach(l => { prevMap[l.category] = (prevMap[l.category] || 0) + (parseInt(l.amount) || 0); });
+            const total = Object.values(catMap).reduce((s, v) => s + v, 0);
+            const hasPrev = prevItems.length > 0;
+            document.getElementById('living-breakdown-sub').innerText = hasPrev
+                ? '많이 쓴 순서 · 지난달보다 늘어난 곳은 빨간색으로 표시돼요'
+                : '많이 쓴 순서 (지난달 기록이 쌓이면 지난달과 비교해서 보여줘요)';
+
+            const entries = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+            if (!entries.length) {
+                el.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">아직 기록된 생활비가 없어요</p>`;
+                return;
+            }
+            el.innerHTML = entries.map(([cat, amt]) => {
+                const pct = total > 0 ? Math.round(amt / total * 100) : 0;
+                const color = getCategoryColor(cat);
+                let delta = '';
+                if (hasPrev) {
+                    const diff = amt - (prevMap[cat] || 0);
+                    if (diff > 0) delta = `<span class="text-rose-500 font-bold">▲ ${wonText(diff)}</span>`;
+                    else if (diff < 0) delta = `<span class="text-emerald-600 font-bold">▼ ${wonText(-diff)}</span>`;
+                    else delta = `<span class="text-slate-400">지난달과 같음</span>`;
+                }
+                return `
+                    <div class="py-2">
+                        <div class="flex items-center justify-between gap-2 text-sm">
+                            <span class="flex items-center gap-2 min-w-0"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${color}"></span><span class="font-semibold text-slate-700 truncate">${escapeHtml(cat)}</span></span>
+                            <span class="shrink-0"><b class="text-slate-800">${wonText(amt)}</b> <span class="text-xs text-slate-400 ml-1">${pct}%</span></span>
+                        </div>
+                        <div class="h-1.5 bg-slate-100 rounded-full mt-1.5 overflow-hidden"><div class="h-full rounded-full" style="width:${pct}%;background-color:${color}"></div></div>
+                        ${delta ? `<p class="text-[11px] mt-1 text-right">지난달 대비 ${delta}</p>` : ''}
+                    </div>`;
+            }).join('');
+        }
+
+        function renderLivingList() {
+            const el = document.getElementById('living-list');
+            if (!el) return;
+            const items = filteredLiving(monthData.living || []);
+            if (!items.length) {
+                el.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">아직 기록된 생활비가 없어요</p>`;
+                return;
+            }
+            const days = ['일', '월', '화', '수', '목', '금', '토'];
+            const byDate = {};
+            items.forEach((l, idx) => { (byDate[l.date] = byDate[l.date] || []).push({ ...l, _idx: idx }); });
+            const userDot = { '하은': 'bg-purple-400', '루리': 'bg-amber-400', '공통': 'bg-slate-400' };
+            const cats = livingCategories();
+            el.innerHTML = Object.keys(byDate).sort().reverse().map(date => {
+                const list = byDate[date].sort((a, b) => b._idx - a._idx);
+                const dayTotal = list.reduce((s, l) => s + (parseInt(l.amount) || 0), 0);
+                const d = new Date(date + 'T00:00:00');
+                const label = isNaN(d) ? date : `${d.getMonth() + 1}월 ${d.getDate()}일 (${days[d.getDay()]})`;
+                const rows = list.map(l => {
+                    const catOptions = (cats.includes(l.category) ? cats : [l.category, ...cats])
+                        .map(c => `<option value="${escAttr(c)}" ${c === l.category ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('');
+                    return `
+                        <div class="flex items-center gap-1.5 py-1.5 border-b border-slate-50 last:border-0">
+                            <span class="w-1.5 h-1.5 rounded-full shrink-0 ${userDot[l.user] || 'bg-slate-300'}" title="${escAttr(l.user)}"></span>
+                            <select onchange="updateLivingField('${l.id}', 'category', this.value)" class="shrink-0 max-w-[5.5rem] text-[11px] font-bold text-slate-600 bg-slate-100 rounded-md px-1.5 py-1 outline-none cursor-pointer">${catOptions}</select>
+                            <input type="text" value="${escAttr(l.memo)}" placeholder="메모 없음"
+                                class="flex-1 min-w-0 bg-transparent border border-transparent hover:border-slate-200 focus:border-orange-400 focus:bg-white px-1.5 py-1 rounded-lg outline-none text-sm text-slate-700 font-medium"
+                                onblur="updateLivingField('${l.id}', 'memo', this.value)" onkeydown="if(event.key==='Enter') this.blur()">
+                            <input type="text" inputmode="numeric" value="${(parseInt(l.amount) || 0).toLocaleString()}"
+                                class="w-20 sm:w-24 shrink-0 bg-transparent text-right border border-transparent hover:border-slate-200 focus:border-orange-400 focus:bg-white px-1.5 py-1 rounded-lg outline-none text-sm font-bold text-rose-600"
+                                oninput="formatAmountInput(this)" onblur="updateLivingField('${l.id}', 'amount', this.value)" onkeydown="if(event.key==='Enter') this.blur()">
+                            <button onclick="deleteLivingEntry('${l.id}')" class="p-1 text-slate-300 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition shrink-0"><i data-lucide="x" class="w-4 h-4"></i></button>
+                        </div>`;
+                }).join('');
+                return `
+                    <div class="mb-3">
+                        <div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-1 sticky top-0 bg-white py-1">
+                            <span>${label}</span><span>${wonText(dayTotal)}</span>
+                        </div>
+                        ${rows}
+                    </div>`;
+            }).join('');
+        }
+
+        function renderLiving() {
+            if (!document.getElementById('tab-living')) return;
+            renderLivingSummary();
+            renderLivingForm();
+            document.getElementById('living-filter-btns').innerHTML = ['전체', ...LIVING_USERS.filter(u => u !== '공통' || (monthData.living || []).some(l => l.user === '공통'))].map(f => {
+                const on = f === livingFilter;
+                return `<button type="button" onclick="setLivingFilter('${f}')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${on ? 'bg-orange-500 text-white shadow-sm' : 'text-slate-500 hover:bg-slate-50'}">${f}</button>`;
+            }).join('');
+            const total = filteredLiving(monthData.living || []).reduce((s, l) => s + (parseInt(l.amount) || 0), 0);
+            document.getElementById('living-total-label').innerText = `${livingFilter === '전체' ? '이번 달' : livingFilter} 합계 ${wonText(total)}`;
+            renderLivingBreakdown();
+            renderLivingList();
+            lucide.createIcons();
+        }
+
+        // living 배열만 트랜잭션으로 읽고-고쳐서-저장: 둘이 동시에 기록해도 서로의 기록을 덮어쓰지 않도록
+        function mutateLiving(mutator, message) {
+            const ref = db.collection('finance_monthly').doc(getDocId());
+            const docId = getDocId();
+            return db.runTransaction(t => t.get(ref).then(doc => {
+                if (!doc.exists) throw new Error('month document not ready');
+                const cur = Array.isArray(doc.data().living) ? doc.data().living : [];
+                const next = mutator(cur.slice());
+                t.update(ref, { living: next });
+                return next;
+            })).then(next => {
+                if (getDocId() !== docId) return;
+                monthData.living = next;
+                renderUI();
+                showToast(message);
+            }).catch(err => {
+                console.error(err);
+                showToast('저장에 실패했어요. 잠시 후 다시 시도해주세요');
+            });
+        }
+
+        function addLivingEntry(e) {
+            e.preventDefault();
+            const amountEl = document.getElementById('living-amount');
+            const memoEl = document.getElementById('living-memo');
+            const amount = parseInt(amountEl.value.replace(/,/g, '')) || 0;
+            if (!livingSelectedCategory) { showToast('카테고리를 먼저 골라주세요'); return; }
+            if (amount <= 0) { showToast('금액을 입력해주세요'); amountEl.focus(); return; }
+            const { min, max } = monthDateRange();
+            let date = document.getElementById('living-date').value;
+            if (!date || date < min || date > max) date = defaultLivingDate();
+            const entry = {
+                id: 'l' + Date.now() + Math.random().toString(36).slice(2, 6),
+                date, user: livingFormUser || chatIdentity || '하은',
+                category: livingSelectedCategory, memo: memoEl.value.trim(), amount
+            };
+            memoEl.value = '';
+            amountEl.value = '';
+            if (document.activeElement) document.activeElement.blur();
+            mutateLiving(list => [...list, entry], `${entry.category} ${wonText(amount)} 기록했어요`);
+        }
+
+        function updateLivingField(id, field, value) {
+            if (field === 'amount') value = parseInt(String(value).replace(/,/g, '')) || 0;
+            else value = String(value).trim();
+            const cur = (monthData.living || []).find(l => l.id === id);
+            if (!cur || cur[field] === value) return;
+            if (field === 'amount' && value <= 0) { renderLivingList(); showToast('0원은 저장할 수 없어요. 지우려면 X를 눌러주세요'); return; }
+            mutateLiving(list => list.map(l => l.id === id ? { ...l, [field]: value } : l), '수정되었습니다');
+        }
+
+        function deleteLivingEntry(id) {
+            const cur = (monthData.living || []).find(l => l.id === id);
+            if (!cur) return;
+            showConfirm(`${cur.category}${cur.memo ? ` (${cur.memo})` : ''} ${wonText(cur.amount)} 기록을 삭제할까요?`,
+                () => mutateLiving(list => list.filter(l => l.id !== id), '삭제되었습니다'));
+        }
+
+        function loadPrevMonthLiving() {
+            const docId = getDocId();
+            const prev = new Date(currentYear, currentMonth - 2, 1);
+            const prevId = `${prev.getFullYear()}-${String(prev.getMonth() + 1).padStart(2, '0')}`;
+            prevMonthLiving = [];
+            db.collection('finance_monthly').doc(prevId).get().then(doc => {
+                if (getDocId() !== docId) return;
+                prevMonthLiving = doc.exists && Array.isArray(doc.data().living) ? doc.data().living : [];
+                renderLivingBreakdown();
+            }).catch(() => {});
         }
 
         function listenFixed() {
@@ -1328,6 +1729,7 @@
             const monthlyTitleEl = document.getElementById('monthly-title');
             if (monthlyTitleEl) monthlyTitleEl.innerText = `${currentYear}.${String(currentMonth).padStart(2,'0')} 월간 현황`;
             const docRef = db.collection('finance_monthly').doc(getDocId());
+            loadPrevMonthLiving();
             
             if(unsubscribe) unsubscribe();
 
@@ -1355,13 +1757,16 @@
                 if(!monthData.incomes) monthData.incomes = [];
                 if(!monthData.expenses) monthData.expenses = [];
                 if(!monthData.investments) monthData.investments = [];
+                if(!monthData.living) monthData.living = [];
                 
                 renderUI();
             });
         }
 
         function saveToFirebase(message = '저장되었습니다') {
-            db.collection('finance_monthly').doc(getDocId()).set(monthData).then(() => {
+            // living(생활비 기록)은 mutateLiving 트랜잭션으로만 저장 — 여기서 덮어쓰면 상대방이 방금 기록한 생활비가 사라질 수 있음
+            const { incomes, expenses, investments } = monthData;
+            db.collection('finance_monthly').doc(getDocId()).set({ incomes, expenses, investments }, { merge: true }).then(() => {
                 // 저장이 완료되면 상단 대시보드 스펙과 차트만 깔끔하게 동기화 리렌더링
                 calculateKPIsAndCharts();
                 loadAnnualData(); // 해당 연도 데이터가 바뀌었으므로 연간 대시보드도 재계산
@@ -1403,7 +1808,7 @@
                         totalIncome += amt;
                         monthlyIncome[idx] += amt;
                     });
-                    (data.expenses || []).forEach(e => {
+                    effectiveExpenses(data).forEach(e => {
                         const amt = parseInt(e.amount) || 0;
                         totalExpense += amt;
                         monthlyExpense[idx] += amt;
@@ -1454,9 +1859,22 @@
             if (!tbody) return 0;
             const sorted = [...items].sort((a, b) => a.category.localeCompare(b.category));
             tbody.innerHTML = sorted.length
-                ? sorted.map(item => generateInlineRowHtml(item, 'expense', false)).join('')
+                ? sorted.map(item => item.virtual ? livingOverflowRowHtml(item) : generateInlineRowHtml(item, 'expense', false)).join('')
                 : `<tr><td colspan="4" class="text-center text-slate-400 text-sm py-8">${emptyLabel}</td></tr>`;
             return sorted.reduce((s, i) => s + (parseInt(i.amount) || 0), 0);
+        }
+
+        function livingOverflowRowHtml(item) {
+            return `
+                <tr class="bg-rose-50/40 border-b border-slate-100">
+                    <td class="px-0 sm:px-4 py-3 overflow-hidden whitespace-nowrap"><span class="px-2 text-sm text-slate-500 font-medium">생활비</span></td>
+                    <td class="px-2 sm:px-4 py-3">
+                        <p class="text-sm font-semibold text-slate-700 px-2">${item.name}</p>
+                        <button onclick="switchTab('living')" class="text-[10px] font-semibold text-rose-500 px-2 hover:underline">생활비 가계부에서 자동 계산 ›</button>
+                    </td>
+                    <td class="px-1 sm:px-4 py-3 text-right font-bold text-rose-600 text-sm whitespace-nowrap">-${(parseInt(item.amount) || 0).toLocaleString()}</td>
+                    <td class="px-1 sm:px-4 py-3"></td>
+                </tr>`;
         }
 
         function renderUI() {
@@ -1483,7 +1901,7 @@
             const sums = { '하은': 0, '루리': 0, '공통': 0 };
             let hasCommon = false;
             ['하은', '루리', '공통'].forEach(u => {
-                const userExpenses = monthData.expenses.filter(e => e.user === u);
+                const userExpenses = effectiveExpenses(monthData).filter(e => e.user === u);
                 const fixedItemsForUser = userExpenses.filter(e => isFixedItem(e));
                 const extraItemsForUser = userExpenses.filter(e => !isFixedItem(e));
                 sums[u] = renderExpenseGroup(u, 'fixed', fixedItemsForUser, '등록된 고정비가 없습니다.');
@@ -1517,6 +1935,7 @@
             loadAnnualData(); // 월 데이터 로딩(신규 생성 포함) 완료 후 연간 대시보드를 항상 함께 동기화
             checkFixedSync();
             renderPersonalLedger();
+            renderLiving();
         }
 
         // 실시간 연동 핵심: 모든 텍스트 요소를 간결한 무테(border-transparent) 인풋 박스로 변경
@@ -1563,6 +1982,7 @@
                                 class="flex-1 min-w-0 w-full bg-transparent border border-transparent hover:border-slate-200 focus:border-blue-500 focus:bg-white px-2 py-1 rounded-lg outline-none text-slate-800 font-semibold text-sm transition"
                                 onblur="updateInlineData('${type}', '${item.id}', 'name', this.value)"
                                 onkeydown="if(event.key==='Enter') this.blur()">
+                            ${type === 'expense' && isBudgetExpense(item) ? '<span class="shrink-0 text-[9px] font-bold text-teal-700 bg-teal-50 px-1 py-0.5 rounded" title="생활비 예산 — 실제 사용액은 생활비 가계부에서 기록">예산</span>' : ''}
                         </div>
                     </td>
                     <td class="${pad} py-3">
@@ -1610,9 +2030,10 @@
         // 대시보드 실시간 점수판 및 그래프 계산식 통합 함수
         function calculateKPIsAndCharts() {
             let totalIncome = 0, totalExpense = 0, totalInvest = 0;
+            const expenses = effectiveExpenses(monthData);
 
             monthData.incomes.forEach(i => totalIncome += (parseInt(i.amount) || 0));
-            monthData.expenses.forEach(e => totalExpense += (parseInt(e.amount) || 0));
+            expenses.forEach(e => totalExpense += (parseInt(e.amount) || 0));
             monthData.investments.forEach(iv => totalInvest += investItemTotal(iv));
 
             document.getElementById('kpi-income').innerText = '₩ ' + totalIncome.toLocaleString();
@@ -1623,7 +2044,7 @@
             // 담당자(하은/루리/공통)별 수입-지출=잔여 — 공통 지출을 임의로 반반 나누지 않고 그대로 별도 표시
             ['하은', '루리', '공통'].forEach(u => {
                 const pIncome = monthData.incomes.filter(i => i.user === u).reduce((s, i) => s + (parseInt(i.amount) || 0), 0);
-                const pExpense = monthData.expenses.filter(e => e.user === u).reduce((s, e) => s + (parseInt(e.amount) || 0), 0);
+                const pExpense = expenses.filter(e => e.user === u).reduce((s, e) => s + (parseInt(e.amount) || 0), 0);
                 const pBalance = pIncome - pExpense;
                 document.getElementById(`personal-income-${u}`).innerText = '₩ ' + pIncome.toLocaleString();
                 document.getElementById(`personal-expense-${u}`).innerText = '₩ ' + pExpense.toLocaleString();
@@ -1634,7 +2055,7 @@
             });
 
             const catMap = {};
-            monthData.expenses.forEach(ex => {
+            expenses.forEach(ex => {
                 const cat = (ex.category || '').trim();
                 if(cat) catMap[cat] = (catMap[cat] || 0) + (parseInt(ex.amount) || 0);
             });
@@ -1868,7 +2289,8 @@
             return {
                 income: uniq(csvDefaultData.incomes.map(i => i.category)),
                 expense: uniq(csvDefaultData.expenses.map(e => e.category)),
-                invest: ['주식', '펀드', '적금/예금', '연금', '부동산', '가상자산', '기타']
+                invest: ['주식', '펀드', '적금/예금', '연금', '부동산', '가상자산', '기타'],
+                living: [...DEFAULT_LIVING_CATEGORIES]
             };
         }
 
@@ -1879,11 +2301,12 @@
                 if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
                 if (doc.exists) {
                     const d = doc.data();
-                    categoryOptions = { income: d.income || [], expense: d.expense || [], invest: d.invest || [] };
+                    categoryOptions = { income: d.income || [], expense: d.expense || [], invest: d.invest || [], living: d.living || [...DEFAULT_LIVING_CATEGORIES] };
                 } else {
                     categoryOptions = seedDefaultCategoryOptions();
                     ref.set(categoryOptions);
                 }
+                renderLivingChips();
             });
         }
 
