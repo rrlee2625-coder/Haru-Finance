@@ -2850,8 +2850,10 @@
                 </div>`).join('') : `<p class="text-sm text-slate-400 text-center py-6">아직 산 ETF가 없어요. 위의 "기록 추가"에서 입력해보세요</p>`;
 
             const byMonth = {};
-            c.trades.forEach(t => { const m = (t.date || '').slice(0, 7); (byMonth[m] = byMonth[m] || []).push(t); });
-            const monthsHtml = Object.keys(byMonth).sort().reverse().map(m => {
+            c.trades.forEach(t => { const m = t.opening ? 'opening' : (t.date || '').slice(0, 7); (byMonth[m] = byMonth[m] || []).push(t); });
+            const monthKeys = Object.keys(byMonth).filter(k => k !== 'opening').sort().reverse();
+            if (byMonth.opening) monthKeys.push('opening');
+            const monthsHtml = monthKeys.map(m => {
                 const list = byMonth[m].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
                 let cost = 0, val = 0;
                 const rows = list.map(t => {
@@ -2862,16 +2864,16 @@
                     return `
                         <div class="py-2 border-b border-slate-50 last:border-0">
                             <div class="flex items-center justify-between gap-2"><p class="text-sm font-semibold text-slate-700 truncate">${escapeHtml(t.etf)}</p><button onclick="pfDelete('${acct.key}', 'trades', '${t.id}')" class="p-1 text-slate-300 hover:text-rose-500 rounded-lg shrink-0"><i data-lucide="x" class="w-3.5 h-3.5"></i></button></div>
-                            <p class="text-xs text-slate-400 mt-0.5">${(t.date || '').slice(5).replace('-', '/')} · ${pfNum(t.qty).toLocaleString()}주 × ${pfWon(pfNum(t.price))}${pfNum(t.fee) ? ' + 수수료 ' + pfWon(pfNum(t.fee)) : ''} = ${pfWon(tc)}</p>
+                            <p class="text-xs text-slate-400 mt-0.5">${t.opening ? '시작 전' : (t.date || '').slice(5).replace('-', '/')} · ${pfNum(t.qty).toLocaleString()}주 × ${pfWon(pfNum(t.price))}${pfNum(t.fee) ? ' + 수수료 ' + pfWon(pfNum(t.fee)) : ''} = ${pfWon(tc)}</p>
                             <p class="text-xs text-slate-500 mt-0.5">지금 <b class="text-slate-700">${pfWon(tv)}</b> <b class="whitespace-nowrap ${pfColor(tv - tc)}">${pfArrow(tv - tc)} ${pfSigned(tv - tc)} ${pfPct(tv - tc, tc) ? '(' + pfPct(tv - tc, tc) + ')' : ''}</b></p>
                         </div>`;
                 }).join('');
                 const [yy, mm] = m.split('-');
-                const label = (yy === String(new Date().getFullYear()) ? '' : yy + '년 ') + Number(mm) + '월';
+                const label = m === 'opening' ? '시작 전부터 보유' : (yy === String(new Date().getFullYear()) ? '' : yy + '년 ') + Number(mm) + '월';
                 return `
                     <div class="mb-3">
                         <div class="bg-slate-50 rounded-xl px-3 py-2">
-                            <p class="text-sm font-bold text-slate-700">${label} 매수 ${pfWon(cost)}</p>
+                            <p class="text-sm font-bold text-slate-700">${label}${m === 'opening' ? '' : ' 매수'} ${pfWon(cost)}</p>
                             <p class="text-xs font-bold ${pfColor(val - cost)}">지금 ${pfWon(val)} · <span class="whitespace-nowrap">${pfArrow(val - cost)} ${pfSigned(val - cost)} ${pfPct(val - cost, cost) ? '(' + pfPct(val - cost, cost) + ')' : ''}</span></p>
                         </div>
                         ${rows}
@@ -2881,7 +2883,7 @@
             const kindLabel = { in: '넣음', dividend: '분배금·이자' };
             const depositsHtml = c.deposits.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(x => `
                 <div class="flex items-center justify-between gap-2 py-1.5 border-b border-slate-50 last:border-0 text-sm">
-                    <span class="text-slate-500 truncate">${(x.date || '').slice(5).replace('-', '/')} · ${kindLabel[x.kind === 'dividend' ? 'dividend' : 'in']}${x.by ? ' · ' + escapeHtml(x.by) : ''}</span>
+                    <span class="text-slate-500 truncate">${(x.date || '').slice(5).replace('-', '/')} · ${kindLabel[x.kind === 'dividend' ? 'dividend' : 'in']}${x.by ? ' · ' + escapeHtml(x.by) : ''}${x.memo ? ' · ' + escapeHtml(x.memo) : ''}</span>
                     <span class="flex items-center gap-1 shrink-0"><b class="text-slate-700">${pfWon(pfNum(x.amount))}</b><button onclick="pfDelete('${acct.key}', 'deposits', '${x.id}')" class="p-1 text-slate-300 hover:text-rose-500 rounded-lg"><i data-lucide="x" class="w-3.5 h-3.5"></i></button></span>
                 </div>`).join('');
 
